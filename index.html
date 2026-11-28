@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refúgio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<!-- Biblioteca do Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  :root {
+    --bg: #FBF8F3;
+    --surface: #FFFFFF;
+    --ink: #262019;
+    --ink-soft: #6B5E52;
+    --muted: #A3968A;
+    --line: #EDE5DA;
+    --accent: #B0563B;
+    --accent-soft: #F4E9E1;
+    --accent-hover: #95472F;
+    --success: #5C7A5C;
+    --dark: #1E1813;
+    --serif: 'Lora', Georgia, serif;
+    --ui: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+  html, body {
+    font-family: var(--ui);
+    color: var(--ink);
+    background: #E8E0D3;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(176,86,59,0.10), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(92,122,92,0.08), transparent 45%);
+    min-height: 100vh;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 56px;
+    padding: 32px 20px;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .side {
+    max-width: 300px;
+    color: var(--ink);
+  }
+  .side h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .side h1 span { color: var(--accent); }
+  .side .tagline {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 24px;
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .side .hint {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    padding: 14px 16px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 12px;
+    border: 1px solid rgba(237,229,218,0.9);
+    margin-bottom: 16px;
+  }
+  .side .screens-list {
+    font-size: 12px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+    padding: 0;
+    list-style: none;
+  }
+  .side .screens-list li::before {
+    content: "·  ";
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .side .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  /* ============ PHONE ============ */
+  .phone {
+    width: 390px;
+    height: 844px;
+    background: #0F0D0B;
+    border-radius: 48px;
+    padding: 12px;
+    box-shadow:
+      0 40px 80px rgba(30,24,19,0.25),
+      0 12px 24px rgba(30,24,19,0.15),
+      inset 0 0 0 2px #2A231E;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: 38px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  /* Notch */
+  .phone-screen::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 28px;
+    background: #0F0D0B;
+    border-radius: 20px;
+    z-index: 100;
+  }
+
+  .status-bar {
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+    z-index: 50;
+  }
+  .status-bar .icons { display: flex; gap: 6px; align-items: center; }
+  .status-bar .icons svg { width: 15px; height: 11px; }
+
+  .main-area { flex: 1; position: relative; overflow: hidden; }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    display: none;
+    flex-direction: column;
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active { display: flex; }
+
+  .tab-bar {
+    height: 78px;
+    flex-shrink: 0;
+    background: rgba(251,248,243,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    display: none;
+    padding: 6px 8px 12px;
+  }
+  .tab-bar.visible { display: flex; }
+  .tab {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--ui);
+    font-size: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 12px;
+    transition: color 0.15s;
+  }
+  .tab.active { color: var(--accent); }
+  .tab svg { width: 22px; height: 22px; stroke-width: 1.8; }
+
+  /* ============ SCREEN HEADER ============ */
+  .screen-header {
+    padding: 8px 20px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .screen-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .screen-title span { color: var(--accent); }
+  .icon-btn {
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-btn:hover { background: var(--accent-soft); }
+  .back-bar {
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    background: rgba(251,248,243,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+  }
+  .back-bar button {
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: flex;
+  }
+  .back-bar button:hover { background: var(--accent-soft); }
+  .back-bar .bar-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  /* ============ FEED ============ */
+  .feed-hero {
+    padding: 12px 22px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .feed-hero .pub {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .pub-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8B3A1F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .pub-info .pub-name { font-size: 14px; font-weight: 600; }
+  .pub-info .pub-desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .feed-hero h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .feed-hero h2 em { font-style: italic; color: var(--accent); }
+
+  .post-card {
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .post-card:hover { background: rgba(244,233,225,0.4); }
+  .post-card .meta {
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .post-card .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+  .post-card h3 {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.3;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .post-card p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-card .footer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .post-card .footer .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .post-card .footer .chip svg { width: 12px; height: 12px; }
+
+  /* Loading state */
+  .loading {
+    padding: 40px 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .loading .spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid var(--line);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 12px;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* ============ POST DETAIL ============ */
+  .post-header {
+    padding: 16px 22px 8px;
+  }
+  .post-header .meta {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .post-header h1 {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .post-header .subtitle {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .player {
+    margin: 0 22px 20px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .play-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .play-btn:hover { background: var(--accent-hover); }
+  .play-btn:active { transform: scale(0.95); }
+  .player-main { flex: 1; min-width: 0; }
+  .player-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    width: 0%;
+    border-radius: 2px;
+    transition: width 0.3s linear;
+  }
+
+  .post-body {
+    padding: 0 22px 24px;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .post-body p { margin-bottom: 20px; }
+  .post-body p:first-of-type::first-letter {
+    font-size: 52px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.9;
+    padding: 6px 10px 0 0;
+    color: var(--accent);
+    font-family: var(--serif);
+  }
+
+  .divider-comments {
+    padding: 20px 22px 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .divider-comments h4 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+  }
+  .divider-comments .count {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .group-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 22px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .group-tabs::-webkit-scrollbar { display: none; }
+  .group-tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-family: var(--ui);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .group-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .group-tab .mini-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: var(--serif);
+  }
+  .group-tab.active .mini-avatar {
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+  }
+
+  .comments { padding: 0 22px 100px; }
+  .comment {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 10px;
+  }
+  .comment:first-child { border-top: none; }
+  .comment-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #C9A87B, #A88B6A);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--serif);
+    flex-shrink: 0;
+  }
+  .comment-body { flex: 1; min-width: 0; }
+  .comment-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .comment-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .comment-time { font-size: 11px; color: var(--muted); }
+  .comment-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .composer {
+    position: sticky;
+    bottom: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    padding: 12px 16px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 20;
+  }
+  .composer input {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 11px 16px;
+    border-radius: 22px;
+    font-family: var(--ui);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .composer input::placeholder { color: var(--muted); }
+  .composer input:focus { border-color: var(--accent); }
+  .composer .btn-send {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ============ AUTH SCREENS ============ */
+  .auth-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 32px;
+  }
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .auth-logo h1 {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .auth-logo h1 span { color: var(--accent); }
+  .auth-logo p {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-top: 8px;
+  }
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .auth-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .auth-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .auth-form input {
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-family: var(--ui);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .auth-form input:focus {
+    border-color: var(--accent);
+  }
+  .auth-form .btn-primary {
+    padding: 16px;
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-family: var(--ui);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.15s;
+  }
+  .auth-form .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+  .auth-form .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .auth-switch {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .auth-switch button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--ui);
+    font-size: 14px;
+  }
+  .auth-error {
+    padding: 12px 16px;
+    background: #FEE2E2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    color: #991B1B;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .auth-error.visible {
+    display: block;
+  }
+
+  /* ============ GROUPS ============ */
+  .groups-section { padding: 20px 22px 8px; }
+  .groups-section .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .group-card {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s;
+  }
+  .group-card:hover { border-color: var(--accent); }
+  .group-card .g-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-soft), #E8D5C5);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .group-card .g-body { flex: 1; min-width: 0; }
+  .group-card .g-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .group-card .g-badge {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .group-card .g-meta {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .group-card .g-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+  .group-card .arrow { color: var(--muted); flex-shrink: 0; }
+
+  .action-buttons {
+    padding: 8px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-primary {
+    padding: 14px;
+    background: var(--accent);
+    border: none;
+    border-radius: 14px;
+    color: #fff;
+    font-family: var(--ui);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--ink);
+    font-family: var(--ui);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  /* ============ PROFILE ============ */
+  .profile-hero {
+    padding: 28px 22px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .profile-hero .avatar-lg {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #8B3A1F);
+    color: #fff;
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 600;
+  }
+  .profile-hero h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .profile-hero .email { font-size: 13px; color: var(--muted); }
+
+  .list-menu { padding: 8px 0; }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    font-family: var(--ui);
+    color: var(--ink);
+  }
+  .menu-item:hover { background: rgba(244,233,225,0.4); }
+  .menu-item .mi-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+  }
+  .menu-item .mi-text { flex: 1; font-size: 14px; font-weight: 500; }
+  .menu-item .mi-arrow { color: var(--muted); }
+
+  /* utility */
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .text-muted { color: var(--muted); }
+  .text-soft { color: var(--ink-soft); }
+  .text-center { text-align: center; }
+
+  @media (max-width: 780px) {
+    body { padding: 0; gap: 0; }
+    .side { display: none; }
+    .phone {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .phone-screen { border-radius: 0; }
+    .phone-screen::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <h1>Refúgio<span>.</span></h1>
+  <p class="tagline">Devocionais literários com grupos de discussão.</p>
+  <div class="hint">
+    App funcional conectado ao Supabase. Faça login para começar.
+  </div>
+</aside>
+
+<div class="phone">
+  <div class="phone-screen">
+    <div class="status-bar">
+      <span>9:41</span>
+      <span class="icons">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="18" height="10" rx="2"/><rect x="21" y="10" width="1.5" height="4"/></svg>
+      </span>
+    </div>
+
+    <div class="main-area">
+      <!-- TELA DE LOGIN -->
+      <section class="screen active" id="login">
+        <div class="auth-container">
+          <div class="auth-logo">
+            <h1>Refúgio<span>.</span></h1>
+            <p>Devocionais literários com grupos de discussão.</p>
+          </div>
+          
+          <div class="auth-error" id="login-error"></div>
+          
+          <form class="auth-form" id="login-form">
+            <div class="field">
+              <label>E-mail</label>
+              <input type="email" id="login-email" placeholder="seu@email.com" required>
+            </div>
+            <div class="field">
+              <label>Senha</label>
+              <input type="password" id="login-password" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn-primary">Entrar</button>
+          </form>
+          
+          <div class="auth-switch">
+            Não tem conta? <button onclick="go('register')">Criar conta</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TELA DE CADASTRO -->
+      <section class="screen" id="register">
+        <div class="auth-container">
+          <div class="auth-logo">
+            <h1>Refúgio<span>.</span></h1>
+            <p>Crie sua conta para começar.</p>
+          </div>
+          
+          <div class="auth-error" id="register-error"></div>
+          
+          <form class="auth-form" id="register-form">
+            <div class="field">
+              <label>Nome</label>
+              <input type="text" id="register-name" placeholder="Seu nome" required>
+            </div>
+            <div class="field">
+              <label>E-mail</label>
+              <input type="email" id="register-email" placeholder="seu@email.com" required>
+            </div>
+            <div class="field">
+              <label>Senha</label>
+              <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required minlength="6">
+            </div>
+            <button type="submit" class="btn-primary">Criar conta</button>
+          </form>
+          
+          <div class="auth-switch">
+            Já tem conta? <button onclick="go('login')">Fazer login</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEED -->
+      <section class="screen" id="feed">
+        <div class="feed-hero">
+          <div class="pub">
+            <div class="pub-avatar">R</div>
+            <div class="pub-info">
+              <div class="pub-name">Refúgio</div>
+              <div class="pub-desc">devocionais semanais</div>
+            </div>
+          </div>
+          <h2>Palavras para habitar o <em>tempo entre</em> o chamado e o cumprimento.</h2>
+        </div>
+
+        <div id="feed-posts">
+          <div class="loading">
+            <div class="spinner"></div>
+            Carregando devocionais...
+          </div>
+        </div>
+      </section>
+
+      <!-- POST DETAIL -->
+      <section class="screen" id="post">
+        <div class="back-bar">
+          <button onclick="go('feed')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="bar-label">Voltar ao feed</span>
+        </div>
+
+        <div class="post-header" id="post-header">
+          <!-- Preenchido dinamicamente -->
+        </div>
+
+        <div class="post-body" id="post-body">
+          <!-- Preenchido dinamicamente -->
+        </div>
+
+        <div class="divider-comments">
+          <h4>Conversa</h4>
+          <span class="count" id="comment-count">0 comentários</span>
+        </div>
+
+        <div class="group-tabs" id="group-tabs">
+          <!-- Preenchido dinamicamente -->
+        </div>
+
+        <div class="comments" id="comments-container">
+          <!-- Preenchido dinamicamente -->
+        </div>
+
+        <div class="composer">
+          <input type="text" id="comment-input" placeholder="Escreva um comentário..." maxlength="390">
+          <button class="btn-send" onclick="enviarComentario()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- GROUPS -->
+      <section class="screen" id="groups">
+        <div class="screen-header">
+          <div class="screen-title">Meus grupos</div>
+        </div>
+
+        <div id="groups-container">
+          <div class="loading">
+            <div class="spinner"></div>
+            Carregando grupos...
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="screen" id="profile">
+        <div class="profile-hero">
+          <div class="avatar-lg" id="profile-avatar">V</div>
+          <h2 id="profile-name">Carregando...</h2>
+          <div class="email" id="profile-email">...</div>
+        </div>
+
+        <div class="list-menu">
+          <button class="menu-item" onclick="fazerLogout()">
+            <div class="mi-icon" style="background: #F5E1DC;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            </div>
+            <div class="mi-text" style="color: var(--accent);">Sair</div>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB BAR -->
+    <nav class="tab-bar" id="tab-bar">
+      <button class="tab active" onclick="go('feed')" data-tab="feed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+        Início
+      </button>
+      <button class="tab" onclick="go('groups')" data-tab="groups">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Grupos
+      </button>
+      <button class="tab" onclick="go('profile')" data-tab="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Perfil
+      </button>
+    </nav>
+  </div>
+</div>
+
+<script>
+  // ============ CONFIGURAÇÃO DO SUPABASE ============
+  const SUPABASE_URL = 'https://lzsxjibuygxcihnrvfsv.supabase.co';
+  const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6c3hqaWJ1eWd4Y2lobnJ2ZnN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzA3NTAsImV4cCI6MjExMTQwNjc1MH0.LWKc9amYFP5BHu9nf0eifoMMwiRLI1_WeA-rkMko3PY';
+  
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  // ============ ESTADO GLOBAL ============
+  let currentUser = null;
+  let currentPost = null;
+  let currentGroupTab = null;
+  let userGroups = [];
+
+  // ============ NAVEGAÇÃO ============
+  const screensWithTab = ['feed', 'groups', 'profile'];
+  const tabMap = { feed: 'feed', groups: 'groups', profile: 'profile' };
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('active');
+      el.scrollTop = 0;
+    }
+    const tabBar = document.getElementById('tab-bar');
+    if (screensWithTab.includes(id)) {
+      tabBar.classList.add('visible');
+    } else {
+      tabBar.classList.remove('visible');
+    }
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    const activeTab = tabMap[id];
+    if (activeTab) {
+      const t = document.querySelector(`.tab[data-tab="${activeTab}"]`);
+      if (t) t.classList.add('active');
+    }
+  }
+
+  // ============ AUTENTICAÇÃO ============
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+    const errorDiv = document.getElementById('login-error');
+    
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+      
+      if (error) throw error;
+      
+      currentUser = data.user;
+      await carregarPerfil();
+      await carregarFeed();
+      go('feed');
+    } catch (error) {
+      errorDiv.textContent = error.message;
+      errorDiv.classList.add('visible');
+    }
+  });
+
+  document.getElementById('register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('register-name').value;
+    const email = document.getElementById('register-email').value;
+    const password = document.getElementById('register-password').value;
+    const errorDiv = document.getElementById('register-error');
+    
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { name }
+        }
+      });
+      
+      if (error) throw error;
+      
+      // Criar perfil na tabela profiles
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .insert({
+          id: data.user.id,
+          name: name,
+          email: email
+        });
+      
+      if (profileError) throw profileError;
+      
+      currentUser = data.user;
+      await carregarPerfil();
+      await carregarFeed();
+      go('feed');
+    } catch (error) {
+      errorDiv.textContent = error.message;
+      errorDiv.classList.add('visible');
+    }
+  });
+
+  async function fazerLogout() {
+    await supabase.auth.signOut();
+    currentUser = null;
+    go('login');
+  }
+
+  async function carregarPerfil() {
+    if (!currentUser) return;
+    
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('id', currentUser.id)
+      .single();
+    
+    if (error) {
+      console.error('Erro ao carregar perfil:', error);
+      return;
+    }
+    
+    document.getElementById('profile-name').textContent = data.name;
+    document.getElementById('profile-email').textContent = data.email;
+    document.getElementById('profile-avatar').textContent = data.name.charAt(0).toUpperCase();
+  }
+
+  // ============ FEED ============
+  async function carregarFeed() {
+    const container = document.getElementById('feed-posts');
+    
+    try {
+      const { data, error } = await supabase
+        .from('devotionals')
+        .select('*')
+        .eq('status', 'published')
+        .order('published_at', { ascending: false });
+      
+      if (error) throw error;
+      
+      if (data.length === 0) {
+        container.innerHTML = '<div class="loading">Nenhum devocional publicado ainda.</div>';
+        return;
+      }
+      
+      container.innerHTML = data.map(post => `
+        <div class="post-card" onclick="abrirPost('${post.id}')">
+          <div class="meta">Devocional <span class="dot"></span> ${formatarData(post.published_at)}</div>
+          <h3>${post.title}</h3>
+          <p>${post.body.substring(0, 150)}...</p>
+          <div class="footer">
+            <span class="chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              Ver comentários
+            </span>
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      console.error('Erro ao carregar feed:', error);
+      container.innerHTML = '<div class="loading">Erro ao carregar devocionais.</div>';
+    }
+  }
+
+  // ============ POST DETAIL ============
+  async function abrirPost(postId) {
+    currentPost = postId;
+    
+    const { data: post, error } = await supabase
+      .from('devotionals')
+      .select('*')
+      .eq('id', postId)
+      .single();
+    
+    if (error) {
+      console.error('Erro ao carregar post:', error);
+      return;
+    }
+    
+    // Preencher header
+    document.getElementById('post-header').innerHTML = `
+      <div class="meta">Devocional · ${formatarData(post.published_at)}</div>
+      <h1>${post.title}</h1>
+      ${post.subtitle ? `<div class="subtitle">${post.subtitle}</div>` : ''}
+    `;
+    
+    // Preencher corpo
+    const paragrafos = post.body.split('\n\n').map(p => `<p>${p}</p>`).join('');
+    document.getElementById('post-body').innerHTML = paragrafos;
+    
+    // Carregar grupos do usuário
+    await carregarGruposDoUsuario();
+    
+    // Carregar comentários do primeiro grupo
+    if (userGroups.length > 0) {
+      currentGroupTab = userGroups[0].group_id;
+      renderizarAbasDeGrupos();
+      await carregarComentarios();
+    }
+    
+    go('post');
+  }
+
+  async function carregarGruposDoUsuario() {
+    const { data, error } = await supabase
+      .from('group_members')
+      .select(`
+        group_id,
+        role,
+        groups (
+          id,
+          name,
+          invite_code
+        )
+      `)
+      .eq('user_id', currentUser.id);
+    
+    if (error) {
+      console.error('Erro ao carregar grupos:', error);
+      userGroups = [];
+      return;
+    }
+    
+    userGroups = data.map(m => ({
+      group_id: m.group_id,
+      role: m.role,
+      name: m.groups.name,
+      invite_code: m.groups.invite_code
+    }));
+  }
+
+  function renderizarAbasDeGrupos() {
+    const container = document.getElementById('group-tabs');
+    container.innerHTML = userGroups.map(g => `
+      <button class="group-tab ${g.group_id === currentGroupTab ? 'active' : ''}" 
+              onclick="trocarGrupo('${g.group_id}')">
+        <span class="mini-avatar">${g.name.charAt(0)}</span>
+        ${g.name}
+      </button>
+    `).join('');
+  }
+
+  async function trocarGrupo(groupId) {
+    currentGroupTab = groupId;
+    renderizarAbasDeGrupos();
+    await carregarComentarios();
+  }
+
+  async function carregarComentarios() {
+    if (!currentPost || !currentGroupTab) return;
+    
+    const container = document.getElementById('comments-container');
+    container.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando...</div>';
+    
+    const { data, error } = await supabase
+      .from('comments')
+      .select(`
+        *,
+        profiles (
+          name
+        )
+      `)
+      .eq('devotional_id', currentPost)
+      .eq('group_id', currentGroupTab)
+      .order('created_at', { ascending: true });
+    
+    if (error) {
+      console.error('Erro ao carregar comentários:', error);
+      container.innerHTML = '<div class="loading">Erro ao carregar comentários.</div>';
+      return;
+    }
+    
+    document.getElementById('comment-count').textContent = `${data.length} comentários`;
+    
+    if (data.length === 0) {
+      container.innerHTML = '<div class="loading">Nenhum comentário ainda. Seja o primeiro!</div>';
+      return;
+    }
+    
+    container.innerHTML = data.map(c => `
+      <div class="comment">
+        <div class="comment-avatar">${c.profiles.name.charAt(0).toUpperCase()}</div>
+        <div class="comment-body">
+          <div class="comment-head">
+            <span class="comment-name">${c.profiles.name}</span>
+            <span class="comment-time">${formatarTempo(c.created_at)}</span>
+          </div>
+          <div class="comment-text">${c.text}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function enviarComentario() {
+    const input = document.getElementById('comment-input');
+    const texto = input.value.trim();
+    
+    if (!texto || !currentPost || !currentGroupTab) return;
+    
+    try {
+      const { error } = await supabase
+        .from('comments')
+        .insert({
+          devotional_id: currentPost,
+          group_id: currentGroupTab,
+          user_id: currentUser.id,
+          text: texto
+        });
+      
+      if (error) throw error;
+      
+      input.value = '';
+      await carregarComentarios();
+    } catch (error) {
+      console.error('Erro ao enviar comentário:', error);
+      alert('Não foi possível enviar o comentário.');
+    }
+  }
+
+  // ============ GRUPOS ============
+  async function carregarGrupos() {
+    const container = document.getElementById('groups-container');
+    
+    await carregarGruposDoUsuario();
+    
+    if (userGroups.length === 0) {
+      container.innerHTML = '<div class="loading">Você não participa de nenhum grupo ainda.</div>';
+      return;
+    }
+    
+    const adminGroups = userGroups.filter(g => g.role === 'admin');
+    const memberGroups = userGroups.filter(g => g.role === 'member');
+    
+    container.innerHTML = `
+      ${adminGroups.length > 0 ? `
+        <div class="groups-section">
+          <div class="section-label">Você é administrador</div>
+          ${adminGroups.map(g => `
+            <div class="group-card">
+              <div class="g-avatar">${g.name.charAt(0)}</div>
+              <div class="g-body">
+                <div class="g-name">${g.name} <span class="g-badge">Admin</span></div>
+                <div class="g-meta">Código: ${g.invite_code}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      
+      ${memberGroups.length > 0 ? `
+        <div class="groups-section">
+          <div class="section-label">Você participa</div>
+          ${memberGroups.map(g => `
+            <div class="group-card">
+              <div class="g-avatar">${g.name.charAt(0)}</div>
+              <div class="g-body">
+                <div class="g-name">${g.name}</div>
+                <div class="g-meta">Código: ${g.invite_code}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  // ============ UTILITÁRIOS ============
+  function formatarData(data) {
+    const d = new Date(data);
+    const agora = new Date();
+    const diff = Math.floor((agora - d) / 1000);
+    
+    if (diff < 60) return 'agora';
+    if (diff < 3600) return `há ${Math.floor(diff / 60)}min`;
+    if (diff < 86400) return `há ${Math.floor(diff / 3600)}h`;
+    if (diff < 604800) return `há ${Math.floor(diff / 86400)} dias`;
+    return d.toLocaleDateString('pt-BR');
+  }
+
+  function formatarTempo(data) {
+    return formatarData(data);
+  }
+
+  // ============ INICIALIZAÇÃO ============
+  // Verificar se já está logado
+  supabase.auth.getSession().then(({ data: { session } }) => {
+    if (session) {
+      currentUser = session.user;
+      carregarPerfil().then(() => {
+        carregarFeed();
+        go('feed');
+      });
+    } else {
+      go('login');
+    }
+  });
+
+  // Monitorar mudanças de autenticação
+  supabase.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_IN' && session) {
+      currentUser = session.user;
+      carregarPerfil();
+      carregarFeed();
+    } else if (event === 'SIGNED_OUT') {
+      currentUser = null;
+      go('login');
+    }
+  });
+
+  // Carregar grupos quando entrar na tela
+  document.querySelector('[data-tab="groups"]').addEventListener('click', carregarGrupos);
+</script>
+
+</body>
+  </html>
