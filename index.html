@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<!-- Biblioteca do Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -74,26 +73,6 @@
     border: 1px solid rgba(237,229,218,0.9);
     margin-bottom: 16px;
   }
-  .side .screens-list {
-    font-size: 12px;
-    color: var(--ink-soft);
-    line-height: 1.9;
-    padding: 0;
-    list-style: none;
-  }
-  .side .screens-list li::before {
-    content: "·  ";
-    color: var(--accent);
-    font-weight: 700;
-  }
-  .side .label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
 
   /* ============ PHONE ============ */
   .phone {
@@ -119,8 +98,6 @@
     flex-direction: column;
     position: relative;
   }
-
-  /* Notch */
   .phone-screen::before {
     content: "";
     position: absolute;
@@ -213,19 +190,6 @@
     font-weight: 600;
     letter-spacing: -0.01em;
   }
-  .screen-title span { color: var(--accent); }
-  .icon-btn {
-    background: none;
-    border: none;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .icon-btn:hover { background: var(--accent-soft); }
   .back-bar {
     padding: 8px 12px;
     display: flex;
@@ -330,7 +294,7 @@
   .post-card .footer {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
     font-size: 12px;
     color: var(--muted);
   }
@@ -346,12 +310,12 @@
   }
   .post-card .footer .chip svg { width: 12px; height: 12px; }
 
-  /* Loading state */
   .loading {
-    padding: 40px 22px;
+    padding: 36px 22px;
     text-align: center;
     color: var(--muted);
     font-size: 14px;
+    line-height: 1.5;
   }
   .loading .spinner {
     width: 32px;
@@ -438,13 +402,14 @@
     background: var(--line);
     border-radius: 2px;
     overflow: hidden;
+    cursor: pointer;
   }
   .progress-fill {
     height: 100%;
     background: var(--accent);
     width: 0%;
     border-radius: 2px;
-    transition: width 0.3s linear;
+    transition: width 0.2s linear;
   }
 
   .post-body {
@@ -464,6 +429,7 @@
     color: var(--accent);
     font-family: var(--serif);
   }
+  .post-body p:nth-of-type(2) { clear: left; }
 
   .divider-comments {
     padding: 20px 22px 14px;
@@ -531,7 +497,7 @@
     color: #fff;
   }
 
-  .comments { padding: 0 22px 100px; }
+  .comments { padding: 0 22px 100px; flex: 1; }
   .comment {
     padding: 14px 0;
     border-top: 1px solid var(--line);
@@ -566,6 +532,7 @@
     font-size: 14px;
     line-height: 1.55;
     color: var(--ink);
+    word-wrap: break-word;
   }
 
   .composer {
@@ -606,6 +573,7 @@
     justify-content: center;
     flex-shrink: 0;
   }
+  .composer .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* ============ AUTH SCREENS ============ */
   .auth-container {
@@ -617,7 +585,7 @@
   }
   .auth-logo {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
   .auth-logo h1 {
     font-family: var(--serif);
@@ -662,9 +630,7 @@
     outline: none;
     transition: border-color 0.15s;
   }
-  .auth-form input:focus {
-    border-color: var(--accent);
-  }
+  .auth-form input:focus { border-color: var(--accent); }
   .auth-form .btn-primary {
     padding: 16px;
     background: var(--accent);
@@ -678,13 +644,8 @@
     margin-top: 8px;
     transition: background 0.15s;
   }
-  .auth-form .btn-primary:hover {
-    background: var(--accent-hover);
-  }
-  .auth-form .btn-primary:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
+  .auth-form .btn-primary:hover { background: var(--accent-hover); }
+  .auth-form .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
   .auth-switch {
     text-align: center;
     margin-top: 24px;
@@ -710,9 +671,18 @@
     margin-bottom: 16px;
     display: none;
   }
-  .auth-error.visible {
-    display: block;
+  .auth-error.visible { display: block; }
+  .auth-info {
+    padding: 12px 16px;
+    background: #E8F3E8;
+    border: 1px solid #C6DEC6;
+    border-radius: 10px;
+    color: #2D4A2D;
+    font-size: 13px;
+    margin-bottom: 16px;
+    display: none;
   }
+  .auth-info.visible { display: block; }
 
   /* ============ GROUPS ============ */
   .groups-section { padding: 20px 22px 8px; }
@@ -730,7 +700,6 @@
     border: 1px solid var(--line);
     border-radius: 14px;
     margin-bottom: 10px;
-    cursor: pointer;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -778,11 +747,21 @@
     align-items: center;
     gap: 8px;
   }
-  .group-card .g-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
-  .group-card .arrow { color: var(--muted); flex-shrink: 0; }
+  .copy-code-btn {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-code-btn:hover { background: #EAD8CB; }
 
   .action-buttons {
-    padding: 8px 22px 24px;
+    padding: 16px 22px 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -803,6 +782,7 @@
     gap: 8px;
   }
   .btn-primary:hover { background: var(--accent-hover); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
   .btn-secondary {
     padding: 14px;
     background: var(--surface);
@@ -819,6 +799,37 @@
     gap: 8px;
   }
   .btn-secondary:hover { border-color: var(--accent); }
+
+  .group-modal-box {
+    margin: 0 22px 16px;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .group-modal-box.visible { display: flex; }
+  .group-modal-box h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .group-modal-box input {
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--ui);
+    font-size: 14px;
+    outline: none;
+  }
+  .group-modal-box input:focus { border-color: var(--accent); }
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; }
 
   /* ============ PROFILE ============ */
   .profile-hero {
@@ -856,7 +867,9 @@
     border-bottom: 1px solid var(--line);
     cursor: pointer;
     background: none;
-    border: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
     width: 100%;
     text-align: left;
     font-family: var(--ui);
@@ -876,21 +889,13 @@
     flex-shrink: 0;
   }
   .menu-item .mi-text { flex: 1; font-size: 14px; font-weight: 500; }
-  .menu-item .mi-arrow { color: var(--muted); }
-
-  /* utility */
-  .mt-12 { margin-top: 12px; }
-  .mt-16 { margin-top: 16px; }
-  .text-muted { color: var(--muted); }
-  .text-soft { color: var(--ink-soft); }
-  .text-center { text-align: center; }
 
   @media (max-width: 780px) {
     body { padding: 0; gap: 0; }
     .side { display: none; }
     .phone {
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       border-radius: 0;
       padding: 0;
       box-shadow: none;
@@ -906,14 +911,14 @@
   <h1>Refúgio<span>.</span></h1>
   <p class="tagline">Devocionais literários com grupos de discussão.</p>
   <div class="hint">
-    App funcional conectado ao Supabase. Faça login para começar.
+    App funcional conectado ao Supabase. Faça login para ler, ouvir e partilhar reflexões em grupo.
   </div>
 </aside>
 
 <div class="phone">
   <div class="phone-screen">
     <div class="status-bar">
-      <span>9:41</span>
+      <span id="clock">9:41</span>
       <span class="icons">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2z"/></svg>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>
@@ -934,18 +939,18 @@
           
           <form class="auth-form" id="login-form">
             <div class="field">
-              <label>E-mail</label>
+              <label for="login-email">E-mail</label>
               <input type="email" id="login-email" placeholder="seu@email.com" required>
             </div>
             <div class="field">
-              <label>Senha</label>
+              <label for="login-password">Senha</label>
               <input type="password" id="login-password" placeholder="••••••••" required>
             </div>
-            <button type="submit" class="btn-primary">Entrar</button>
+            <button type="submit" class="btn-primary" id="login-submit">Entrar</button>
           </form>
           
           <div class="auth-switch">
-            Não tem conta? <button onclick="go('register')">Criar conta</button>
+            Não tem conta? <button type="button" onclick="go('register')">Criar conta</button>
           </div>
         </div>
       </section>
@@ -959,25 +964,26 @@
           </div>
           
           <div class="auth-error" id="register-error"></div>
+          <div class="auth-info" id="register-info"></div>
           
           <form class="auth-form" id="register-form">
             <div class="field">
-              <label>Nome</label>
+              <label for="register-name">Nome</label>
               <input type="text" id="register-name" placeholder="Seu nome" required>
             </div>
             <div class="field">
-              <label>E-mail</label>
+              <label for="register-email">E-mail</label>
               <input type="email" id="register-email" placeholder="seu@email.com" required>
             </div>
             <div class="field">
-              <label>Senha</label>
+              <label for="register-password">Senha</label>
               <input type="password" id="register-password" placeholder="Mínimo 6 caracteres" required minlength="6">
             </div>
-            <button type="submit" class="btn-primary">Criar conta</button>
+            <button type="submit" class="btn-primary" id="register-submit">Criar conta</button>
           </form>
           
           <div class="auth-switch">
-            Já tem conta? <button onclick="go('login')">Fazer login</button>
+            Já tem conta? <button type="button" onclick="go('login')">Fazer login</button>
           </div>
         </div>
       </section>
@@ -1006,36 +1012,46 @@
       <!-- POST DETAIL -->
       <section class="screen" id="post">
         <div class="back-bar">
-          <button onclick="go('feed')">
+          <button type="button" onclick="pararAudio(); go('feed')" aria-label="Voltar ao feed">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <span class="bar-label">Voltar ao feed</span>
         </div>
 
-        <div class="post-header" id="post-header">
-          <!-- Preenchido dinamicamente -->
+        <div class="post-header" id="post-header"></div>
+
+        <!-- Player de áudio (exibido apenas se houver audio_url) -->
+        <div class="player" id="audio-player-box" style="display: none;">
+          <button type="button" class="play-btn" id="play-pause-btn" onclick="alternarAudio()" aria-label="Tocar ou pausar áudio">
+            <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <div class="player-main">
+            <div class="player-label">
+              <span>Ouvir leitura</span>
+              <span id="audio-time">0:00</span>
+            </div>
+            <div class="progress-track" onclick="adiantarAudio(event)">
+              <div class="progress-fill" id="audio-progress"></div>
+            </div>
+          </div>
+          <audio id="devotional-audio" preload="metadata"></audio>
         </div>
 
-        <div class="post-body" id="post-body">
-          <!-- Preenchido dinamicamente -->
-        </div>
+        <div class="post-body" id="post-body"></div>
 
         <div class="divider-comments">
           <h4>Conversa</h4>
           <span class="count" id="comment-count">0 comentários</span>
         </div>
 
-        <div class="group-tabs" id="group-tabs">
-          <!-- Preenchido dinamicamente -->
-        </div>
+        <div class="group-tabs" id="group-tabs"></div>
 
-        <div class="comments" id="comments-container">
-          <!-- Preenchido dinamicamente -->
-        </div>
+        <div class="comments" id="comments-container"></div>
 
-        <div class="composer">
+        <div class="composer" id="comment-composer">
           <input type="text" id="comment-input" placeholder="Escreva um comentário..." maxlength="390">
-          <button class="btn-send" onclick="enviarComentario()">
+          <button type="button" class="btn-send" id="btn-send-comment" onclick="enviarComentario()" aria-label="Enviar comentário">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
           </button>
         </div>
@@ -1053,22 +1069,47 @@
             Carregando grupos...
           </div>
         </div>
+
+        <div class="action-buttons">
+          <button type="button" class="btn-primary" onclick="abrirModalGrupo('criar')">+ Criar novo grupo</button>
+          <button type="button" class="btn-secondary" onclick="abrirModalGrupo('entrar')">Entrar com código de convite</button>
+        </div>
+
+        <!-- Caixa Criar Grupo -->
+        <div class="group-modal-box" id="box-criar-grupo">
+          <h4>Novo grupo de leitura</h4>
+          <input type="text" id="novo-grupo-nome" placeholder="Ex: Amigos da Faculdade" maxlength="50">
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="fecharModaisGrupo()">Cancelar</button>
+            <button type="button" class="btn-primary" id="btn-confirmar-criar" onclick="criarGrupo()">Criar</button>
+          </div>
+        </div>
+
+        <!-- Caixa Entrar em Grupo -->
+        <div class="group-modal-box" id="box-entrar-grupo">
+          <h4>Código de convite</h4>
+          <input type="text" id="codigo-convite-input" placeholder="Ex: REF482" maxlength="10" style="text-transform: uppercase;">
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" onclick="fecharModaisGrupo()">Cancelar</button>
+            <button type="button" class="btn-primary" id="btn-confirmar-entrar" onclick="entrarNoGrupo()">Entrar</button>
+          </div>
+        </div>
       </section>
 
       <!-- PROFILE -->
       <section class="screen" id="profile">
         <div class="profile-hero">
-          <div class="avatar-lg" id="profile-avatar">V</div>
+          <div class="avatar-lg" id="profile-avatar">R</div>
           <h2 id="profile-name">Carregando...</h2>
           <div class="email" id="profile-email">...</div>
         </div>
 
         <div class="list-menu">
-          <button class="menu-item" onclick="fazerLogout()">
+          <button type="button" class="menu-item" onclick="fazerLogout()">
             <div class="mi-icon" style="background: #F5E1DC;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
             </div>
-            <div class="mi-text" style="color: var(--accent);">Sair</div>
+            <div class="mi-text" style="color: var(--accent);">Sair da conta</div>
           </button>
         </div>
       </section>
@@ -1076,15 +1117,15 @@
 
     <!-- TAB BAR -->
     <nav class="tab-bar" id="tab-bar">
-      <button class="tab active" onclick="go('feed')" data-tab="feed">
+      <button type="button" class="tab active" onclick="go('feed')" data-tab="feed">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
         Início
       </button>
-      <button class="tab" onclick="go('groups')" data-tab="groups">
+      <button type="button" class="tab" onclick="go('groups')" data-tab="groups">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Grupos
       </button>
-      <button class="tab" onclick="go('profile')" data-tab="profile">
+      <button type="button" class="tab" onclick="go('profile')" data-tab="profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         Perfil
       </button>
@@ -1104,6 +1145,17 @@
   let currentPost = null;
   let currentGroupTab = null;
   let userGroups = [];
+
+  // ============ SEGURANÇA (SANITIZAÇÃO XSS) ============
+  function escapeHTML(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
 
   // ============ NAVEGAÇÃO ============
   const screensWithTab = ['feed', 'groups', 'profile'];
@@ -1128,21 +1180,25 @@
       const t = document.querySelector(`.tab[data-tab="${activeTab}"]`);
       if (t) t.classList.add('active');
     }
+    if (id === 'groups') {
+      carregarGrupos();
+    }
   }
 
   // ============ AUTENTICAÇÃO ============
   document.getElementById('login-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const email = document.getElementById('login-email').value;
+    const email = document.getElementById('login-email').value.trim();
     const password = document.getElementById('login-password').value;
     const errorDiv = document.getElementById('login-error');
+    const btn = document.getElementById('login-submit');
+    
+    errorDiv.classList.remove('visible');
+    btn.disabled = true;
+    btn.textContent = 'Entrando...';
     
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-      
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) throw error;
       
       currentUser = data.user;
@@ -1150,39 +1206,56 @@
       await carregarFeed();
       go('feed');
     } catch (error) {
-      errorDiv.textContent = error.message;
+      errorDiv.textContent = error.message === 'Invalid login credentials' 
+        ? 'E-mail ou senha incorretos.' 
+        : error.message;
       errorDiv.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Entrar';
     }
   });
 
   document.getElementById('register-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const name = document.getElementById('register-name').value;
-    const email = document.getElementById('register-email').value;
+    const name = document.getElementById('register-name').value.trim();
+    const email = document.getElementById('register-email').value.trim();
     const password = document.getElementById('register-password').value;
     const errorDiv = document.getElementById('register-error');
+    const infoDiv = document.getElementById('register-info');
+    const btn = document.getElementById('register-submit');
+    
+    errorDiv.classList.remove('visible');
+    infoDiv.classList.remove('visible');
+    btn.disabled = true;
+    btn.textContent = 'Criando conta...';
     
     try {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: {
-          data: { name }
-        }
+        options: { data: { name } }
       });
       
       if (error) throw error;
       
-      // Criar perfil na tabela profiles
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .insert({
-          id: data.user.id,
-          name: name,
-          email: email
-        });
-      
-      if (profileError) throw profileError;
+      if (data.user) {
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .upsert({
+            id: data.user.id,
+            name: name,
+            email: email
+          });
+        
+        if (profileError) throw profileError;
+      }
+
+      if (data.user && !data.session) {
+        infoDiv.textContent = 'Conta criada! Verifique seu e-mail para confirmar o cadastro antes de entrar.';
+        infoDiv.classList.add('visible');
+        return;
+      }
       
       currentUser = data.user;
       await carregarPerfil();
@@ -1191,12 +1264,17 @@
     } catch (error) {
       errorDiv.textContent = error.message;
       errorDiv.classList.add('visible');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Criar conta';
     }
   });
 
   async function fazerLogout() {
+    pararAudio();
     await supabase.auth.signOut();
     currentUser = null;
+    userGroups = [];
     go('login');
   }
 
@@ -1232,21 +1310,22 @@
       
       if (error) throw error;
       
-      if (data.length === 0) {
+      if (!data || data.length === 0) {
         container.innerHTML = '<div class="loading">Nenhum devocional publicado ainda.</div>';
         return;
       }
       
       container.innerHTML = data.map(post => `
-        <div class="post-card" onclick="abrirPost('${post.id}')">
-          <div class="meta">Devocional <span class="dot"></span> ${formatarData(post.published_at)}</div>
-          <h3>${post.title}</h3>
-          <p>${post.body.substring(0, 150)}...</p>
+        <div class="post-card" onclick="abrirPost('${escapeHTML(post.id)}')">
+          <div class="meta">Devocional <span class="dot"></span> ${formatarData(post.published_at || post.created_at)}</div>
+          <h3>${escapeHTML(post.title)}</h3>
+          <p>${escapeHTML(post.body.substring(0, 150))}...</p>
           <div class="footer">
             <span class="chip">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Ver comentários
+              Ler e conversar
             </span>
+            ${post.audio_url ? `<span class="chip">🎧 Áudio</span>` : ''}
           </div>
         </div>
       `).join('');
@@ -1256,9 +1335,52 @@
     }
   }
 
+  // ============ PLAYER DE ÁUDIO ============
+  const audioEl = document.getElementById('devotional-audio');
+  
+  function alternarAudio() {
+    if (!audioEl.src) return;
+    if (audioEl.paused) {
+      audioEl.play();
+      document.getElementById('icon-play').style.display = 'none';
+      document.getElementById('icon-pause').style.display = 'block';
+    } else {
+      audioEl.pause();
+      document.getElementById('icon-play').style.display = 'block';
+      document.getElementById('icon-pause').style.display = 'none';
+    }
+  }
+
+  function pararAudio() {
+    audioEl.pause();
+    audioEl.currentTime = 0;
+    document.getElementById('icon-play').style.display = 'block';
+    document.getElementById('icon-pause').style.display = 'none';
+    document.getElementById('audio-progress').style.width = '0%';
+  }
+
+  function adiantarAudio(event) {
+    if (!audioEl.duration) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientX - rect.left) / rect.width;
+    audioEl.currentTime = ratio * audioEl.duration;
+  }
+
+  audioEl.addEventListener('timeupdate', () => {
+    if (!audioEl.duration) return;
+    const pct = (audioEl.currentTime / audioEl.duration) * 100;
+    document.getElementById('audio-progress').style.width = `${pct}%`;
+    const mins = Math.floor(audioEl.currentTime / 60);
+    const secs = Math.floor(audioEl.currentTime % 60).toString().padStart(2, '0');
+    document.getElementById('audio-time').textContent = `${mins}:${secs}`;
+  });
+
+  audioEl.addEventListener('ended', pararAudio);
+
   // ============ POST DETAIL ============
   async function abrirPost(postId) {
     currentPost = postId;
+    pararAudio();
     
     const { data: post, error } = await supabase
       .from('devotionals')
@@ -1271,31 +1393,59 @@
       return;
     }
     
-    // Preencher header
     document.getElementById('post-header').innerHTML = `
-      <div class="meta">Devocional · ${formatarData(post.published_at)}</div>
-      <h1>${post.title}</h1>
-      ${post.subtitle ? `<div class="subtitle">${post.subtitle}</div>` : ''}
+      <div class="meta">Devocional · ${formatarData(post.published_at || post.created_at)}</div>
+      <h1>${escapeHTML(post.title)}</h1>
+      ${post.subtitle ? `<div class="subtitle">${escapeHTML(post.subtitle)}</div>` : ''}
     `;
+
+    // Configurar Player se existir audio_url
+    const playerBox = document.getElementById('audio-player-box');
+    if (post.audio_url) {
+      audioEl.src = post.audio_url;
+      document.getElementById('audio-time').textContent = '0:00';
+      playerBox.style.display = 'flex';
+    } else {
+      audioEl.removeAttribute('src');
+      playerBox.style.display = 'none';
+    }
     
-    // Preencher corpo
-    const paragrafos = post.body.split('\n\n').map(p => `<p>${p}</p>`).join('');
+    const paragrafos = post.body
+      .split('\n\n')
+      .filter(p => p.trim() !== '')
+      .map(p => `<p>${escapeHTML(p)}</p>`)
+      .join('');
     document.getElementById('post-body').innerHTML = paragrafos;
     
-    // Carregar grupos do usuário
     await carregarGruposDoUsuario();
     
-    // Carregar comentários do primeiro grupo
+    const composer = document.getElementById('comment-composer');
+    const tabsContainer = document.getElementById('group-tabs');
+    const commentsContainer = document.getElementById('comments-container');
+
     if (userGroups.length > 0) {
       currentGroupTab = userGroups[0].group_id;
+      composer.style.display = 'flex';
       renderizarAbasDeGrupos();
       await carregarComentarios();
+    } else {
+      currentGroupTab = null;
+      tabsContainer.innerHTML = '';
+      composer.style.display = 'none';
+      document.getElementById('comment-count').textContent = 'Sem grupo';
+      commentsContainer.innerHTML = `
+        <div class="loading">
+          Você ainda não participa de nenhum grupo.<br><br>
+          <button type="button" class="btn-secondary" style="margin: 0 auto;" onclick="go('groups')">Criar ou entrar em um grupo</button>
+        </div>
+      `;
     }
     
     go('post');
   }
 
   async function carregarGruposDoUsuario() {
+    if (!currentUser) return;
     const { data, error } = await supabase
       .from('group_members')
       .select(`
@@ -1315,21 +1465,23 @@
       return;
     }
     
-    userGroups = data.map(m => ({
-      group_id: m.group_id,
-      role: m.role,
-      name: m.groups.name,
-      invite_code: m.groups.invite_code
-    }));
+    userGroups = (data || [])
+      .filter(m => m.groups)
+      .map(m => ({
+        group_id: m.group_id,
+        role: m.role,
+        name: m.groups.name,
+        invite_code: m.groups.invite_code
+      }));
   }
 
   function renderizarAbasDeGrupos() {
     const container = document.getElementById('group-tabs');
     container.innerHTML = userGroups.map(g => `
-      <button class="group-tab ${g.group_id === currentGroupTab ? 'active' : ''}" 
-              onclick="trocarGrupo('${g.group_id}')">
-        <span class="mini-avatar">${g.name.charAt(0)}</span>
-        ${g.name}
+      <button type="button" class="group-tab ${g.group_id === currentGroupTab ? 'active' : ''}" 
+              onclick="trocarGrupo('${escapeHTML(g.group_id)}')">
+        <span class="mini-avatar">${escapeHTML(g.name.charAt(0).toUpperCase())}</span>
+        ${escapeHTML(g.name)}
       </button>
     `).join('');
   }
@@ -1344,7 +1496,7 @@
     if (!currentPost || !currentGroupTab) return;
     
     const container = document.getElementById('comments-container');
-    container.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando...</div>';
+    container.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando conversa...</div>';
     
     const { data, error } = await supabase
       .from('comments')
@@ -1364,33 +1516,38 @@
       return;
     }
     
-    document.getElementById('comment-count').textContent = `${data.length} comentários`;
+    document.getElementById('comment-count').textContent = `${data.length} ${data.length === 1 ? 'comentário' : 'comentários'}`;
     
     if (data.length === 0) {
-      container.innerHTML = '<div class="loading">Nenhum comentário ainda. Seja o primeiro!</div>';
+      container.innerHTML = '<div class="loading">Nenhuma partilha ainda neste grupo. Seja o primeiro!</div>';
       return;
     }
     
-    container.innerHTML = data.map(c => `
-      <div class="comment">
-        <div class="comment-avatar">${c.profiles.name.charAt(0).toUpperCase()}</div>
-        <div class="comment-body">
-          <div class="comment-head">
-            <span class="comment-name">${c.profiles.name}</span>
-            <span class="comment-time">${formatarTempo(c.created_at)}</span>
+    container.innerHTML = data.map(c => {
+      const authorName = c.profiles?.name || 'Membro';
+      return `
+        <div class="comment">
+          <div class="comment-avatar">${escapeHTML(authorName.charAt(0).toUpperCase())}</div>
+          <div class="comment-body">
+            <div class="comment-head">
+              <span class="comment-name">${escapeHTML(authorName)}</span>
+              <span class="comment-time">${formatarData(c.created_at)}</span>
+            </div>
+            <div class="comment-text">${escapeHTML(c.text)}</div>
           </div>
-          <div class="comment-text">${c.text}</div>
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   async function enviarComentario() {
     const input = document.getElementById('comment-input');
+    const btn = document.getElementById('btn-send-comment');
     const texto = input.value.trim();
     
     if (!texto || !currentPost || !currentGroupTab) return;
     
+    btn.disabled = true;
     try {
       const { error } = await supabase
         .from('comments')
@@ -1408,17 +1565,151 @@
     } catch (error) {
       console.error('Erro ao enviar comentário:', error);
       alert('Não foi possível enviar o comentário.');
+    } finally {
+      btn.disabled = false;
     }
   }
 
-  // ============ GRUPOS ============
+  document.getElementById('comment-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      enviarComentario();
+    }
+  });
+
+  // ============ GRUPOS (LISTAR, CRIAR E ENTRAR) ============
+  function abrirModalGrupo(tipo) {
+    fecharModaisGrupo();
+    if (tipo === 'criar') {
+      document.getElementById('box-criar-grupo').classList.add('visible');
+      document.getElementById('novo-grupo-nome').focus();
+    } else {
+      document.getElementById('box-entrar-grupo').classList.add('visible');
+      document.getElementById('codigo-convite-input').focus();
+    }
+  }
+
+  function fecharModaisGrupo() {
+    document.getElementById('box-criar-grupo').classList.remove('visible');
+    document.getElementById('box-entrar-grupo').classList.remove('visible');
+    document.getElementById('novo-grupo-nome').value = '';
+    document.getElementById('codigo-convite-input').value = '';
+  }
+
+  function gerarCodigoConvite() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) {
+      code += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    return code;
+  }
+
+  async function criarGrupo() {
+    const nome = document.getElementById('novo-grupo-nome').value.trim();
+    const btn = document.getElementById('btn-confirmar-criar');
+    if (!nome || !currentUser) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Criando...';
+
+    try {
+      const inviteCode = gerarCodigoConvite();
+
+      const { data: novoGrupo, error: groupError } = await supabase
+        .from('groups')
+        .insert({
+          name: nome,
+          invite_code: inviteCode,
+          created_by: currentUser.id
+        })
+        .select()
+        .single();
+
+      if (groupError) throw groupError;
+
+      const { error: memberError } = await supabase
+        .from('group_members')
+        .insert({
+          group_id: novoGrupo.id,
+          user_id: currentUser.id,
+          role: 'admin'
+        });
+
+      if (memberError) throw memberError;
+
+      fecharModaisGrupo();
+      await carregarGrupos();
+    } catch (error) {
+      console.error('Erro ao criar grupo:', error);
+      alert('Não foi possível criar o grupo: ' + error.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Criar';
+    }
+  }
+
+  async function entrarNoGrupo() {
+    const codigo = document.getElementById('codigo-convite-input').value.trim().toUpperCase();
+    const btn = document.getElementById('btn-confirmar-entrar');
+    if (!codigo || !currentUser) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Buscando...';
+
+    try {
+      const { data: grupo, error: findError } = await supabase
+        .from('groups')
+        .select('id, name, max_members')
+        .eq('invite_code', codigo)
+        .single();
+
+      if (findError || !grupo) {
+        alert('Código de convite inválido ou grupo não encontrado.');
+        return;
+      }
+
+      if (userGroups.some(g => g.group_id === grupo.id)) {
+        alert('Você já participa deste grupo.');
+        fecharModaisGrupo();
+        return;
+      }
+
+      const { error: joinError } = await supabase
+        .from('group_members')
+        .insert({
+          group_id: grupo.id,
+          user_id: currentUser.id,
+          role: 'member'
+        });
+
+      if (joinError) throw joinError;
+
+      fecharModaisGrupo();
+      await carregarGrupos();
+    } catch (error) {
+      console.error('Erro ao entrar no grupo:', error);
+      alert('Não foi possível entrar no grupo: ' + error.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Entrar';
+    }
+  }
+
+  function copiarCodigo(codigo, btnEl) {
+    navigator.clipboard.writeText(codigo).then(() => {
+      const original = btnEl.textContent;
+      btnEl.textContent = 'Copiado!';
+      setTimeout(() => { btnEl.textContent = original; }, 1500);
+    });
+  }
+
   async function carregarGrupos() {
     const container = document.getElementById('groups-container');
-    
     await carregarGruposDoUsuario();
     
     if (userGroups.length === 0) {
-      container.innerHTML = '<div class="loading">Você não participa de nenhum grupo ainda.</div>';
+      container.innerHTML = '<div class="loading">Você ainda não participa de nenhum grupo.<br>Crie um abaixo ou entre usando um código de convite.</div>';
       return;
     }
     
@@ -1428,14 +1719,15 @@
     container.innerHTML = `
       ${adminGroups.length > 0 ? `
         <div class="groups-section">
-          <div class="section-label">Você é administrador</div>
+          <div class="section-label">Você administra</div>
           ${adminGroups.map(g => `
             <div class="group-card">
-              <div class="g-avatar">${g.name.charAt(0)}</div>
+              <div class="g-avatar">${escapeHTML(g.name.charAt(0).toUpperCase())}</div>
               <div class="g-body">
-                <div class="g-name">${g.name} <span class="g-badge">Admin</span></div>
-                <div class="g-meta">Código: ${g.invite_code}</div>
+                <div class="g-name">${escapeHTML(g.name)} <span class="g-badge">Admin</span></div>
+                <div class="g-meta">Código: <strong>${escapeHTML(g.invite_code)}</strong></div>
               </div>
+              <button type="button" class="copy-code-btn" onclick="copiarCodigo('${escapeHTML(g.invite_code)}', this)">Copiar</button>
             </div>
           `).join('')}
         </div>
@@ -1446,11 +1738,12 @@
           <div class="section-label">Você participa</div>
           ${memberGroups.map(g => `
             <div class="group-card">
-              <div class="g-avatar">${g.name.charAt(0)}</div>
+              <div class="g-avatar">${escapeHTML(g.name.charAt(0).toUpperCase())}</div>
               <div class="g-body">
-                <div class="g-name">${g.name}</div>
-                <div class="g-meta">Código: ${g.invite_code}</div>
+                <div class="g-name">${escapeHTML(g.name)}</div>
+                <div class="g-meta">Código: <strong>${escapeHTML(g.invite_code)}</strong></div>
               </div>
+              <button type="button" class="copy-code-btn" onclick="copiarCodigo('${escapeHTML(g.invite_code)}', this)">Copiar</button>
             </div>
           `).join('')}
         </div>
@@ -1460,6 +1753,7 @@
 
   // ============ UTILITÁRIOS ============
   function formatarData(data) {
+    if (!data) return '';
     const d = new Date(data);
     const agora = new Date();
     const diff = Math.floor((agora - d) / 1000);
@@ -1471,12 +1765,7 @@
     return d.toLocaleDateString('pt-BR');
   }
 
-  function formatarTempo(data) {
-    return formatarData(data);
-  }
-
   // ============ INICIALIZAÇÃO ============
-  // Verificar se já está logado
   supabase.auth.getSession().then(({ data: { session } }) => {
     if (session) {
       currentUser = session.user;
@@ -1489,21 +1778,13 @@
     }
   });
 
-  // Monitorar mudanças de autenticação
   supabase.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_IN' && session) {
-      currentUser = session.user;
-      carregarPerfil();
-      carregarFeed();
-    } else if (event === 'SIGNED_OUT') {
+    if (event === 'SIGNED_OUT') {
       currentUser = null;
       go('login');
     }
   });
-
-  // Carregar grupos quando entrar na tela
-  document.querySelector('[data-tab="groups"]').addEventListener('click', carregarGrupos);
 </script>
 
 </body>
-  </html>
+</html>
