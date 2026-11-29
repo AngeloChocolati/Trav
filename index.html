@@ -1138,7 +1138,7 @@
   const SUPABASE_URL = 'https://lzsxjibuygxcihnrvfsv.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6c3hqaWJ1eWd4Y2lobnJ2ZnN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzA3NTAsImV4cCI6MjExMTQwNjc1MH0.LWKc9amYFP5BHu9nf0eifoMMwiRLI1_WeA-rkMko3PY';
   
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   // ============ ESTADO GLOBAL ============
   let currentUser = null;
@@ -1198,7 +1198,7 @@
     btn.textContent = 'Entrando...';
     
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw error;
       
       currentUser = data.user;
@@ -1231,7 +1231,7 @@
     btn.textContent = 'Criando conta...';
     
     try {
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await db.auth.signUp({
         email,
         password,
         options: { data: { name } }
@@ -1240,7 +1240,7 @@
       if (error) throw error;
       
       if (data.user) {
-        const { error: profileError } = await supabase
+        const { error: profileError } = await db
           .from('profiles')
           .upsert({
             id: data.user.id,
@@ -1272,7 +1272,7 @@
 
   async function fazerLogout() {
     pararAudio();
-    await supabase.auth.signOut();
+    await db.auth.signOut();
     currentUser = null;
     userGroups = [];
     go('login');
@@ -1281,7 +1281,7 @@
   async function carregarPerfil() {
     if (!currentUser) return;
     
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('profiles')
       .select('*')
       .eq('id', currentUser.id)
@@ -1302,7 +1302,7 @@
     const container = document.getElementById('feed-posts');
     
     try {
-      const { data, error } = await supabase
+      const { data, error } = await db
         .from('devotionals')
         .select('*')
         .eq('status', 'published')
@@ -1382,7 +1382,7 @@
     currentPost = postId;
     pararAudio();
     
-    const { data: post, error } = await supabase
+    const { data: post, error } = await db
       .from('devotionals')
       .select('*')
       .eq('id', postId)
@@ -1446,7 +1446,7 @@
 
   async function carregarGruposDoUsuario() {
     if (!currentUser) return;
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('group_members')
       .select(`
         group_id,
@@ -1498,7 +1498,7 @@
     const container = document.getElementById('comments-container');
     container.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando conversa...</div>';
     
-    const { data, error } = await supabase
+    const { data, error } = await db
       .from('comments')
       .select(`
         *,
@@ -1549,7 +1549,7 @@
     
     btn.disabled = true;
     try {
-      const { error } = await supabase
+      const { error } = await db
         .from('comments')
         .insert({
           devotional_id: currentPost,
@@ -1616,7 +1616,7 @@
     try {
       const inviteCode = gerarCodigoConvite();
 
-      const { data: novoGrupo, error: groupError } = await supabase
+      const { data: novoGrupo, error: groupError } = await db
         .from('groups')
         .insert({
           name: nome,
@@ -1628,7 +1628,7 @@
 
       if (groupError) throw groupError;
 
-      const { error: memberError } = await supabase
+      const { error: memberError } = await db
         .from('group_members')
         .insert({
           group_id: novoGrupo.id,
@@ -1658,7 +1658,7 @@
     btn.textContent = 'Buscando...';
 
     try {
-      const { data: grupo, error: findError } = await supabase
+      const { data: grupo, error: findError } = await db
         .from('groups')
         .select('id, name, max_members')
         .eq('invite_code', codigo)
@@ -1675,7 +1675,7 @@
         return;
       }
 
-      const { error: joinError } = await supabase
+      const { error: joinError } = await db
         .from('group_members')
         .insert({
           group_id: grupo.id,
@@ -1766,7 +1766,7 @@
   }
 
   // ============ INICIALIZAÇÃO ============
-  supabase.auth.getSession().then(({ data: { session } }) => {
+  db.auth.getSession().then(({ data: { session } }) => {
     if (session) {
       currentUser = session.user;
       carregarPerfil().then(() => {
@@ -1778,7 +1778,7 @@
     }
   });
 
-  supabase.auth.onAuthStateChange((event, session) => {
+  db.auth.onAuthStateChange((event, session) => {
     if (event === 'SIGNED_OUT') {
       currentUser = null;
       go('login');
