@@ -43,863 +43,206 @@
   }
 
   /* ============ SIDEBAR ============ */
-  .side {
-    max-width: 300px;
-    color: var(--ink);
-  }
-  .side h1 {
-    font-family: var(--serif);
-    font-size: 42px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    margin-bottom: 8px;
-  }
+  .side { max-width: 300px; color: var(--ink); }
+  .side h1 { font-family: var(--serif); font-size: 42px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
   .side h1 span { color: var(--accent); }
-  .side .tagline {
-    font-size: 14px;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    margin-bottom: 24px;
-    font-style: italic;
-    font-family: var(--serif);
-  }
-  .side .hint {
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    padding: 14px 16px;
-    background: rgba(255,255,255,0.6);
-    border-radius: 12px;
-    border: 1px solid rgba(237,229,218,0.9);
-    margin-bottom: 16px;
-  }
+  .side .tagline { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 24px; font-style: italic; font-family: var(--serif); }
+  .side .hint { font-size: 13px; line-height: 1.6; color: var(--ink-soft); padding: 14px 16px; background: rgba(255,255,255,0.6); border-radius: 12px; border: 1px solid rgba(237,229,218,0.9); margin-bottom: 16px; }
 
   /* ============ PHONE ============ */
-  .phone {
-    width: 390px;
-    height: 844px;
-    background: #0F0D0B;
-    border-radius: 48px;
-    padding: 12px;
-    box-shadow:
-      0 40px 80px rgba(30,24,19,0.25),
-      0 12px 24px rgba(30,24,19,0.15),
-      inset 0 0 0 2px #2A231E;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .phone-screen {
-    width: 100%;
-    height: 100%;
-    background: var(--bg);
-    border-radius: 38px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-  }
-  .phone-screen::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 110px;
-    height: 28px;
-    background: #0F0D0B;
-    border-radius: 20px;
-    z-index: 100;
-  }
+  .phone { width: 390px; height: 844px; background: #0F0D0B; border-radius: 48px; padding: 12px; box-shadow: 0 40px 80px rgba(30,24,19,0.25), 0 12px 24px rgba(30,24,19,0.15), inset 0 0 0 2px #2A231E; position: relative; flex-shrink: 0; }
+  .phone-screen { width: 100%; height: 100%; background: var(--bg); border-radius: 38px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+  .phone-screen::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 110px; height: 28px; background: #0F0D0B; border-radius: 20px; z-index: 100; }
 
-  .status-bar {
-    height: 44px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 28px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-    position: relative;
-    z-index: 50;
-  }
+  .status-bar { height: 44px; flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; font-size: 13px; font-weight: 600; color: var(--ink); position: relative; z-index: 50; }
   .status-bar .icons { display: flex; gap: 6px; align-items: center; }
   .status-bar .icons svg { width: 15px; height: 11px; }
 
   .main-area { flex: 1; position: relative; overflow: hidden; }
 
-  .screen {
-    position: absolute;
-    inset: 0;
-    overflow-y: auto;
-    display: none;
-    flex-direction: column;
-    background: var(--bg);
-    scrollbar-width: none;
-  }
+  .screen { position: absolute; inset: 0; overflow-y: auto; display: none; flex-direction: column; background: var(--bg); scrollbar-width: none; }
   .screen::-webkit-scrollbar { display: none; }
   .screen.active { display: flex; }
 
-  .tab-bar {
-    height: 78px;
-    flex-shrink: 0;
-    background: rgba(251,248,243,0.95);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line);
-    display: none;
-    padding: 6px 8px 12px;
-  }
+  .tab-bar { height: 78px; flex-shrink: 0; background: rgba(251,248,243,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: none; padding: 6px 8px 12px; }
   .tab-bar.visible { display: flex; }
-  .tab {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    background: none;
-    border: none;
-    color: var(--muted);
-    font-family: var(--ui);
-    font-size: 10px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 6px;
-    border-radius: 12px;
-    transition: color 0.15s;
-  }
+  .tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: none; color: var(--muted); font-family: var(--ui); font-size: 10px; font-weight: 500; cursor: pointer; padding: 6px; border-radius: 12px; transition: color 0.15s; }
   .tab.active { color: var(--accent); }
   .tab svg { width: 22px; height: 22px; stroke-width: 1.8; }
 
   /* ============ SCREEN HEADER ============ */
-  .screen-header {
-    padding: 8px 20px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .screen-title {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .back-bar {
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: sticky;
-    top: 0;
-    background: rgba(251,248,243,0.95);
-    backdrop-filter: blur(10px);
-    z-index: 10;
-  }
-  .back-bar button {
-    background: none;
-    border: none;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 8px;
-    border-radius: 50%;
-    display: flex;
-  }
+  .screen-header { padding: 8px 20px 12px; display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .screen-title { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .screen-title span { color: var(--accent); }
+  .back-bar { padding: 8px 12px; display: flex; align-items: center; gap: 8px; position: sticky; top: 0; background: rgba(251,248,243,0.95); backdrop-filter: blur(10px); z-index: 10; }
+  .back-bar button { background: none; border: none; color: var(--ink); cursor: pointer; padding: 8px; border-radius: 50%; display: flex; }
   .back-bar button:hover { background: var(--accent-soft); }
-  .back-bar .bar-label {
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-  }
+  .back-bar .bar-label { font-size: 14px; font-weight: 500; color: var(--ink-soft); }
 
   /* ============ FEED ============ */
-  .feed-hero {
-    padding: 12px 22px 24px;
-    border-bottom: 1px solid var(--line);
-  }
-  .feed-hero .pub {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-  }
-  .pub-avatar {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), #8B3A1F);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-family: var(--serif);
-    font-size: 18px;
-    font-weight: 600;
-  }
+  .feed-hero { padding: 12px 22px 24px; border-bottom: 1px solid var(--line); }
+  .feed-hero .pub { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .pub-avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #8B3A1F); display: flex; align-items: center; justify-content: center; color: #fff; font-family: var(--serif); font-size: 18px; font-weight: 600; }
   .pub-info .pub-name { font-size: 14px; font-weight: 600; }
   .pub-info .pub-desc { font-size: 12px; color: var(--muted); margin-top: 1px; }
-  .feed-hero h2 {
-    font-family: var(--serif);
-    font-size: 26px;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    font-weight: 500;
-    color: var(--ink);
-  }
+  .feed-hero h2 { font-family: var(--serif); font-size: 26px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; color: var(--ink); }
   .feed-hero h2 em { font-style: italic; color: var(--accent); }
 
-  .post-card {
-    padding: 20px 22px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
-    transition: background 0.15s;
-  }
+  .post-card { padding: 20px 22px; border-bottom: 1px solid var(--line); cursor: pointer; transition: background 0.15s; }
   .post-card:hover { background: rgba(244,233,225,0.4); }
-  .post-card .meta {
-    font-size: 11px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-bottom: 8px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
+  .post-card .meta { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
   .post-card .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
-  .post-card h3 {
-    font-family: var(--serif);
-    font-size: 21px;
-    line-height: 1.3;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-bottom: 8px;
-    color: var(--ink);
-  }
-  .post-card p {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink-soft);
-    margin-bottom: 14px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .post-card .footer {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: var(--muted);
-  }
-  .post-card .footer .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    border-radius: 20px;
-    font-weight: 500;
-  }
+  .post-card h3 { font-family: var(--serif); font-size: 21px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--ink); }
+  .post-card p { font-size: 14px; line-height: 1.55; color: var(--ink-soft); margin-bottom: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-card .footer { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+  .post-card .footer .chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; background: var(--accent-soft); color: var(--accent); border-radius: 20px; font-weight: 500; }
   .post-card .footer .chip svg { width: 12px; height: 12px; }
 
-  .loading {
-    padding: 36px 22px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .loading .spinner {
-    width: 32px;
-    height: 32px;
-    border: 3px solid var(--line);
-    border-top-color: var(--accent);
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    margin: 0 auto 12px;
-  }
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
+  .loading { padding: 36px 22px; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .loading .spinner { width: 32px; height: 32px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   /* ============ POST DETAIL ============ */
-  .post-header {
-    padding: 16px 22px 8px;
-  }
-  .post-header .meta {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-weight: 500;
-    margin-bottom: 12px;
-  }
-  .post-header h1 {
-    font-family: var(--serif);
-    font-size: 30px;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 10px;
-  }
-  .post-header .subtitle {
-    font-family: var(--serif);
-    font-size: 16px;
-    font-style: italic;
-    color: var(--ink-soft);
-    line-height: 1.5;
-    margin-bottom: 20px;
-  }
+  .post-header { padding: 16px 22px 8px; }
+  .post-header .meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; margin-bottom: 12px; }
+  .post-header h1 { font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+  .post-header .subtitle { font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px; }
 
-  .player {
-    margin: 0 22px 20px;
-    padding: 14px 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .play-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s, transform 0.1s;
-  }
+  .player { margin: 0 22px 20px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 14px; }
+  .play-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s, transform 0.1s; }
   .play-btn:hover { background: var(--accent-hover); }
   .play-btn:active { transform: scale(0.95); }
   .player-main { flex: 1; min-width: 0; }
-  .player-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-    margin-bottom: 8px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .progress-track {
-    height: 4px;
-    background: var(--line);
-    border-radius: 2px;
-    overflow: hidden;
-    cursor: pointer;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    border-radius: 2px;
-    transition: width 0.2s linear;
-  }
+  .player-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-track { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; cursor: pointer; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; border-radius: 2px; transition: width 0.2s linear; }
 
-  .post-body {
-    padding: 0 22px 24px;
-    font-family: var(--serif);
-    font-size: 17px;
-    line-height: 1.75;
-    color: var(--ink);
-  }
+  .post-body { padding: 0 22px 24px; font-family: var(--serif); font-size: 17px; line-height: 1.75; color: var(--ink); }
   .post-body p { margin-bottom: 20px; }
-  .post-body p:first-of-type::first-letter {
-    font-size: 52px;
-    font-weight: 600;
-    float: left;
-    line-height: 0.9;
-    padding: 6px 10px 0 0;
-    color: var(--accent);
-    font-family: var(--serif);
-  }
+  .post-body p:first-of-type::first-letter { font-size: 52px; font-weight: 600; float: left; line-height: 0.9; padding: 6px 10px 0 0; color: var(--accent); font-family: var(--serif); }
   .post-body p:nth-of-type(2) { clear: left; }
 
-  .divider-comments {
-    padding: 20px 22px 14px;
-    border-top: 1px solid var(--line);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .divider-comments h4 {
-    font-size: 13px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-  }
-  .divider-comments .count {
-    font-size: 12px;
-    color: var(--muted);
-  }
+  .divider-comments { padding: 20px 22px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
+  .divider-comments h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .divider-comments .count { font-size: 12px; color: var(--muted); }
 
-  .group-tabs {
-    display: flex;
-    gap: 8px;
-    padding: 0 22px 16px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+  .group-tabs { display: flex; gap: 8px; padding: 0 22px 16px; overflow-x: auto; scrollbar-width: none; }
   .group-tabs::-webkit-scrollbar { display: none; }
-  .group-tab {
-    flex-shrink: 0;
-    padding: 8px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-soft);
-    font-family: var(--ui);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.15s;
-  }
-  .group-tab.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .group-tab .mini-avatar {
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 700;
-    font-family: var(--serif);
-  }
-  .group-tab.active .mini-avatar {
-    background: rgba(255,255,255,0.25);
-    color: #fff;
-  }
+  .group-tab { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-family: var(--ui); font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+  .group-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .group-tab .mini-avatar { width: 16px; height: 16px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; font-family: var(--serif); }
+  .group-tab.active .mini-avatar { background: rgba(255,255,255,0.25); color: #fff; }
 
   .comments { padding: 0 22px 100px; flex: 1; }
-  .comment {
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-    display: flex;
-    gap: 10px;
-  }
+  .comment { padding: 14px 0; border-top: 1px solid var(--line); display: flex; gap: 10px; }
   .comment:first-child { border-top: none; }
-  .comment-avatar {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #C9A87B, #A88B6A);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: var(--serif);
-    flex-shrink: 0;
-  }
+  .comment-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #C9A87B, #A88B6A); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; font-family: var(--serif); flex-shrink: 0; }
   .comment-body { flex: 1; min-width: 0; }
-  .comment-head {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
+  .comment-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
   .comment-name { font-size: 13px; font-weight: 600; color: var(--ink); }
   .comment-time { font-size: 11px; color: var(--muted); }
-  .comment-text {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--ink);
-    word-wrap: break-word;
-  }
+  .comment-text { font-size: 14px; line-height: 1.55; color: var(--ink); word-wrap: break-word; }
 
-  .composer {
-    position: sticky;
-    bottom: 0;
-    background: var(--bg);
-    border-top: 1px solid var(--line);
-    padding: 12px 16px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    z-index: 20;
-  }
-  .composer input {
-    flex: 1;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    padding: 11px 16px;
-    border-radius: 22px;
-    font-family: var(--ui);
-    font-size: 14px;
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.15s;
-  }
+  .composer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 16px 16px; display: flex; align-items: center; gap: 10px; z-index: 20; }
+  .composer input { flex: 1; border: 1px solid var(--line); background: var(--surface); padding: 11px 16px; border-radius: 22px; font-family: var(--ui); font-size: 14px; color: var(--ink); outline: none; transition: border-color 0.15s; }
   .composer input::placeholder { color: var(--muted); }
   .composer input:focus { border-color: var(--accent); }
-  .composer .btn-send {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--accent);
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
+  .composer .btn-send { width: 42px; height: 42px; border-radius: 50%; background: var(--accent); border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .composer .btn-send:disabled { opacity: 0.5; cursor: not-allowed; }
 
   /* ============ AUTH SCREENS ============ */
-  .auth-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 40px 32px;
-  }
-  .auth-logo {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-  .auth-logo h1 {
-    font-family: var(--serif);
-    font-size: 48px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--ink);
-  }
+  .auth-container { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 40px 32px; }
+  .auth-logo { text-align: center; margin-bottom: 36px; }
+  .auth-logo h1 { font-family: var(--serif); font-size: 48px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
   .auth-logo h1 span { color: var(--accent); }
-  .auth-logo p {
-    font-family: var(--serif);
-    font-size: 14px;
-    color: var(--ink-soft);
-    font-style: italic;
-    margin-top: 8px;
-  }
-  .auth-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .auth-form .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .auth-form label {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .auth-form input {
-    padding: 14px 16px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    font-family: var(--ui);
-    font-size: 15px;
-    color: var(--ink);
-    background: var(--surface);
-    outline: none;
-    transition: border-color 0.15s;
-  }
+  .auth-logo p { font-family: var(--serif); font-size: 14px; color: var(--ink-soft); font-style: italic; margin-top: 8px; }
+  .auth-form { display: flex; flex-direction: column; gap: 16px; }
+  .auth-form .field { display: flex; flex-direction: column; gap: 6px; }
+  .auth-form label { font-size: 12px; font-weight: 600; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.05em; }
+  .auth-form input { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; font-family: var(--ui); font-size: 15px; color: var(--ink); background: var(--surface); outline: none; transition: border-color 0.15s; }
   .auth-form input:focus { border-color: var(--accent); }
-  .auth-form .btn-primary {
-    padding: 16px;
-    background: var(--accent);
-    border: none;
-    border-radius: 12px;
-    color: #fff;
-    font-family: var(--ui);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 8px;
-    transition: background 0.15s;
-  }
+  .auth-form .btn-primary { padding: 16px; background: var(--accent); border: none; border-radius: 12px; color: #fff; font-family: var(--ui); font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background 0.15s; }
   .auth-form .btn-primary:hover { background: var(--accent-hover); }
   .auth-form .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-  .auth-switch {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 14px;
-    color: var(--ink-soft);
-  }
-  .auth-switch button {
-    background: none;
-    border: none;
-    color: var(--accent);
-    font-weight: 600;
-    cursor: pointer;
-    font-family: var(--ui);
-    font-size: 14px;
-  }
-  .auth-error {
-    padding: 12px 16px;
-    background: #FEE2E2;
-    border: 1px solid #FECACA;
-    border-radius: 10px;
-    color: #991B1B;
-    font-size: 13px;
-    margin-bottom: 16px;
-    display: none;
-  }
+  .auth-switch { text-align: center; margin-top: 24px; font-size: 14px; color: var(--ink-soft); }
+  .auth-switch button { background: none; border: none; color: var(--accent); font-weight: 600; cursor: pointer; font-family: var(--ui); font-size: 14px; }
+  .auth-error { padding: 12px 16px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 10px; color: #991B1B; font-size: 13px; margin-bottom: 16px; display: none; }
   .auth-error.visible { display: block; }
-  .auth-info {
-    padding: 12px 16px;
-    background: #E8F3E8;
-    border: 1px solid #C6DEC6;
-    border-radius: 10px;
-    color: #2D4A2D;
-    font-size: 13px;
-    margin-bottom: 16px;
-    display: none;
-  }
+  .auth-info { padding: 12px 16px; background: #E8F3E8; border: 1px solid #C6DEC6; border-radius: 10px; color: #2D4A2D; font-size: 13px; margin-bottom: 16px; display: none; }
   .auth-info.visible { display: block; }
 
   /* ============ GROUPS ============ */
   .groups-section { padding: 20px 22px 8px; }
-  .groups-section .section-label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    font-weight: 600;
-    margin-bottom: 12px;
-  }
-  .group-card {
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: border-color 0.15s;
-  }
+  .groups-section .section-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+  .group-card { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; transition: border-color 0.15s; }
   .group-card:hover { border-color: var(--accent); }
-  .group-card .g-avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent-soft), #E8D5C5);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--serif);
-    font-size: 16px;
-    font-weight: 600;
-    flex-shrink: 0;
-  }
+  .group-card .g-avatar { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, var(--accent-soft), #E8D5C5); color: var(--accent); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 16px; font-weight: 600; flex-shrink: 0; }
   .group-card .g-body { flex: 1; min-width: 0; }
-  .group-card .g-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 3px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .group-card .g-badge {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--accent-soft);
-    color: var(--accent);
-  }
-  .group-card .g-meta {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .copy-code-btn {
-    background: var(--accent-soft);
-    color: var(--accent);
-    border: none;
-    padding: 6px 10px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
+  .group-card .g-name { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+  .group-card .g-badge { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+  .group-card .g-meta { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  .copy-code-btn { background: var(--accent-soft); color: var(--accent); border: none; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
   .copy-code-btn:hover { background: #EAD8CB; }
 
-  .action-buttons {
-    padding: 16px 22px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .btn-primary {
-    padding: 14px;
-    background: var(--accent);
-    border: none;
-    border-radius: 14px;
-    color: #fff;
-    font-family: var(--ui);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+  .action-buttons { padding: 16px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .btn-primary { padding: 14px; background: var(--accent); border: none; border-radius: 14px; color: #fff; font-family: var(--ui); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .btn-primary:hover { background: var(--accent-hover); }
   .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-  .btn-secondary {
-    padding: 14px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    color: var(--ink);
-    font-family: var(--ui);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-  }
+  .btn-secondary { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-family: var(--ui); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .btn-secondary:hover { border-color: var(--accent); }
 
-  .group-modal-box {
-    margin: 0 22px 16px;
-    padding: 16px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-  }
+  .group-modal-box { margin: 0 22px 16px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: none; flex-direction: column; gap: 12px; }
   .group-modal-box.visible { display: flex; }
-  .group-modal-box h4 {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .group-modal-box input {
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    font-family: var(--ui);
-    font-size: 14px;
-    outline: none;
-  }
+  .group-modal-box h4 { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .group-modal-box input { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-family: var(--ui); font-size: 14px; outline: none; }
   .group-modal-box input:focus { border-color: var(--accent); }
-  .modal-actions {
-    display: flex;
-    gap: 8px;
-  }
+  .modal-actions { display: flex; gap: 8px; }
   .modal-actions button { flex: 1; padding: 10px; border-radius: 10px; font-size: 13px; }
 
-  /* ============ PROFILE ============ */
-  .profile-hero {
-    padding: 28px 22px 20px;
-    text-align: center;
-    border-bottom: 1px solid var(--line);
-  }
-  .profile-hero .avatar-lg {
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), #8B3A1F);
-    color: #fff;
-    margin: 0 auto 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 600;
-  }
-  .profile-hero h2 {
-    font-family: var(--serif);
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 4px;
-  }
+  /* ============ PROFILE & PUBLISHER ============ */
+  .profile-hero { padding: 28px 22px 20px; text-align: center; border-bottom: 1px solid var(--line); }
+  .profile-hero .avatar-lg { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #8B3A1F); color: #fff; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 32px; font-weight: 600; }
+  .profile-hero h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
   .profile-hero .email { font-size: 13px; color: var(--muted); }
 
   .list-menu { padding: 8px 0; }
-  .menu-item {
-    display: flex;
-    align-items: center;
-    padding: 16px 22px;
-    border-bottom: 1px solid var(--line);
-    cursor: pointer;
-    background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
-    width: 100%;
-    text-align: left;
-    font-family: var(--ui);
-    color: var(--ink);
-  }
+  .menu-item { display: flex; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; width: 100%; text-align: left; font-family: var(--ui); color: var(--ink); }
   .menu-item:hover { background: rgba(244,233,225,0.4); }
-  .menu-item .mi-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 12px;
-    flex-shrink: 0;
-  }
+  .menu-item .mi-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-right: 12px; flex-shrink: 0; }
   .menu-item .mi-text { flex: 1; font-size: 14px; font-weight: 500; }
+
+  .publisher-toggle { padding: 16px 22px; background: linear-gradient(135deg, #2A231E, #1E1813); border-radius: 14px; margin: 16px 22px; color: #fff; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .publisher-toggle .pt-icon { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .publisher-toggle .pt-info { flex: 1; }
+  .publisher-toggle .pt-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .publisher-toggle .pt-sub { font-size: 11px; opacity: 0.7; }
+
+  .post-admin { padding: 16px 22px; border-bottom: 1px solid var(--line); }
+  .post-admin .pa-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .post-admin .pa-title { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); }
+  .post-admin .status { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+  .status.published { background: #E5F0E5; color: var(--success); }
+  .status.draft { background: var(--accent-soft); color: var(--accent); }
+
+  /* ============ EDITOR ============ */
+  .editor-body { padding: 20px 22px; }
+  .editor-body .field { margin-bottom: 20px; }
+  .editor-body label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .editor-body input[type="text"], .editor-body textarea { width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-family: var(--ui); font-size: 14px; color: var(--ink); outline: none; resize: vertical; }
+  .editor-body input[type="text"] { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+  .editor-body textarea { min-height: 180px; line-height: 1.6; }
+  .editor-body input:focus, .editor-body textarea:focus { border-color: var(--accent); }
+  
+  .audio-upload { padding: 20px; border: 2px dashed var(--line); border-radius: 12px; text-align: center; background: var(--surface); cursor: pointer; transition: border-color 0.15s; }
+  .audio-upload:hover { border-color: var(--accent); }
+  .audio-upload .au-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; }
+  .audio-upload .au-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .audio-upload .au-sub { font-size: 11px; color: var(--muted); }
 
   @media (max-width: 780px) {
     body { padding: 0; gap: 0; }
     .side { display: none; }
-    .phone {
-      width: 100vw;
-      height: 100dvh;
-      border-radius: 0;
-      padding: 0;
-      box-shadow: none;
-    }
+    .phone { width: 100vw; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; }
     .phone-screen { border-radius: 0; }
     .phone-screen::before { display: none; }
   }
@@ -934,9 +277,7 @@
             <h1>Refúgio<span>.</span></h1>
             <p>Devocionais literários com grupos de discussão.</p>
           </div>
-          
           <div class="auth-error" id="login-error"></div>
-          
           <form class="auth-form" id="login-form">
             <div class="field">
               <label for="login-email">E-mail</label>
@@ -948,7 +289,6 @@
             </div>
             <button type="submit" class="btn-primary" id="login-submit">Entrar</button>
           </form>
-          
           <div class="auth-switch">
             Não tem conta? <button type="button" onclick="go('register')">Criar conta</button>
           </div>
@@ -962,10 +302,8 @@
             <h1>Refúgio<span>.</span></h1>
             <p>Crie sua conta para começar.</p>
           </div>
-          
           <div class="auth-error" id="register-error"></div>
           <div class="auth-info" id="register-info"></div>
-          
           <form class="auth-form" id="register-form">
             <div class="field">
               <label for="register-name">Nome</label>
@@ -981,7 +319,6 @@
             </div>
             <button type="submit" class="btn-primary" id="register-submit">Criar conta</button>
           </form>
-          
           <div class="auth-switch">
             Já tem conta? <button type="button" onclick="go('login')">Fazer login</button>
           </div>
@@ -1000,7 +337,6 @@
           </div>
           <h2>Palavras para habitar o <em>tempo entre</em> o chamado e o cumprimento.</h2>
         </div>
-
         <div id="feed-posts">
           <div class="loading">
             <div class="spinner"></div>
@@ -1017,10 +353,7 @@
           </button>
           <span class="bar-label">Voltar ao feed</span>
         </div>
-
         <div class="post-header" id="post-header"></div>
-
-        <!-- Player de áudio (exibido apenas se houver audio_url) -->
         <div class="player" id="audio-player-box" style="display: none;">
           <button type="button" class="play-btn" id="play-pause-btn" onclick="alternarAudio()" aria-label="Tocar ou pausar áudio">
             <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -1037,18 +370,13 @@
           </div>
           <audio id="devotional-audio" preload="metadata"></audio>
         </div>
-
         <div class="post-body" id="post-body"></div>
-
         <div class="divider-comments">
           <h4>Conversa</h4>
           <span class="count" id="comment-count">0 comentários</span>
         </div>
-
         <div class="group-tabs" id="group-tabs"></div>
-
         <div class="comments" id="comments-container"></div>
-
         <div class="composer" id="comment-composer">
           <input type="text" id="comment-input" placeholder="Escreva um comentário..." maxlength="390">
           <button type="button" class="btn-send" id="btn-send-comment" onclick="enviarComentario()" aria-label="Enviar comentário">
@@ -1062,20 +390,16 @@
         <div class="screen-header">
           <div class="screen-title">Meus grupos</div>
         </div>
-
         <div id="groups-container">
           <div class="loading">
             <div class="spinner"></div>
             Carregando grupos...
           </div>
         </div>
-
         <div class="action-buttons">
           <button type="button" class="btn-primary" onclick="abrirModalGrupo('criar')">+ Criar novo grupo</button>
           <button type="button" class="btn-secondary" onclick="abrirModalGrupo('entrar')">Entrar com código de convite</button>
         </div>
-
-        <!-- Caixa Criar Grupo -->
         <div class="group-modal-box" id="box-criar-grupo">
           <h4>Novo grupo de leitura</h4>
           <input type="text" id="novo-grupo-nome" placeholder="Ex: Amigos da Faculdade" maxlength="50">
@@ -1084,8 +408,6 @@
             <button type="button" class="btn-primary" id="btn-confirmar-criar" onclick="criarGrupo()">Criar</button>
           </div>
         </div>
-
-        <!-- Caixa Entrar em Grupo -->
         <div class="group-modal-box" id="box-entrar-grupo">
           <h4>Código de convite</h4>
           <input type="text" id="codigo-convite-input" placeholder="Ex: REF482" maxlength="10" style="text-transform: uppercase;">
@@ -1104,6 +426,18 @@
           <div class="email" id="profile-email">...</div>
         </div>
 
+        <!-- BOTÃO MODO PUBLISHER ADICIONADO AQUI -->
+        <div class="publisher-toggle" onclick="go('publisher')">
+          <div class="pt-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+          </div>
+          <div class="pt-info">
+            <div class="pt-title">Modo Publisher</div>
+            <div class="pt-sub">Publicar e ver métricas</div>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.6"><path d="M9 18l6-6-6-6"/></svg>
+        </div>
+
         <div class="list-menu">
           <button type="button" class="menu-item" onclick="fazerLogout()">
             <div class="mi-icon" style="background: #F5E1DC;">
@@ -1113,6 +447,78 @@
           </button>
         </div>
       </section>
+
+      <!-- PUBLISHER (PAINEL) -->
+      <section class="screen" id="publisher">
+        <div class="back-bar">
+          <button onclick="go('profile')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="bar-label">Modo Publisher</span>
+        </div>
+
+        <div style="padding: 4px 22px 16px;">
+          <div class="screen-title" style="font-size: 26px;">Painel</div>
+          <div class="text-muted" style="font-size: 13px; margin-top: 4px; color: var(--muted);">Seus devocionais e métricas agregadas</div>
+        </div>
+
+        <div style="padding: 0 22px 16px;">
+          <button class="btn-primary" onclick="abrirEditor()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Publicar novo devocional
+          </button>
+        </div>
+
+        <div id="publisher-posts">
+          <div class="loading">
+            <div class="spinner"></div>
+            Carregando painel...
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITOR -->
+      <section class="screen" id="editor">
+        <div class="back-bar">
+          <button onclick="go('publisher')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="bar-label">Novo devocional</span>
+        </div>
+
+        <div class="editor-body">
+          <div class="field">
+            <label>Título</label>
+            <input type="text" id="editor-title" placeholder="Ex: O deserto antes da promessa">
+          </div>
+
+          <div class="field">
+            <label>Subtítulo (opcional)</label>
+            <input type="text" id="editor-subtitle" placeholder="Um respiro em uma linha" style="font-family: var(--ui); font-size: 14px; font-weight: 400;">
+          </div>
+
+          <div class="field">
+            <label>Texto do devocional</label>
+            <textarea id="editor-body" placeholder="Comece a escrever..."></textarea>
+          </div>
+
+          <div class="field">
+            <label>Áudio do devocional (Opcional por enquanto)</label>
+            <div class="audio-upload">
+              <div class="au-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2"/><path d="M12 19v3"/></svg>
+              </div>
+              <div class="au-title">Upload em breve</div>
+              <div class="au-sub">MP3, M4A · até 30 min</div>
+            </div>
+          </div>
+
+          <div class="action-buttons" style="padding: 12px 0 24px;">
+            <button class="btn-primary" id="btn-publicar" onclick="salvarDevocional()">Publicar agora</button>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <!-- TAB BAR -->
@@ -1149,12 +555,7 @@
   // ============ SEGURANÇA (SANITIZAÇÃO XSS) ============
   function escapeHTML(str) {
     if (!str) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
   }
 
   // ============ NAVEGAÇÃO ============
@@ -1180,9 +581,8 @@
       const t = document.querySelector(`.tab[data-tab="${activeTab}"]`);
       if (t) t.classList.add('active');
     }
-    if (id === 'groups') {
-      carregarGrupos();
-    }
+    if (id === 'groups') carregarGrupos();
+    if (id === 'publisher') carregarPainelPublisher();
   }
 
   // ============ AUTENTICAÇÃO ============
@@ -1192,23 +592,18 @@
     const password = document.getElementById('login-password').value;
     const errorDiv = document.getElementById('login-error');
     const btn = document.getElementById('login-submit');
-    
     errorDiv.classList.remove('visible');
     btn.disabled = true;
     btn.textContent = 'Entrando...';
-    
     try {
       const { data, error } = await db.auth.signInWithPassword({ email, password });
       if (error) throw error;
-      
       currentUser = data.user;
       await carregarPerfil();
       await carregarFeed();
       go('feed');
     } catch (error) {
-      errorDiv.textContent = error.message === 'Invalid login credentials' 
-        ? 'E-mail ou senha incorretos.' 
-        : error.message;
+      errorDiv.textContent = error.message === 'Invalid login credentials' ? 'E-mail ou senha incorretos.' : error.message;
       errorDiv.classList.add('visible');
     } finally {
       btn.disabled = false;
@@ -1224,39 +619,19 @@
     const errorDiv = document.getElementById('register-error');
     const infoDiv = document.getElementById('register-info');
     const btn = document.getElementById('register-submit');
-    
     errorDiv.classList.remove('visible');
     infoDiv.classList.remove('visible');
     btn.disabled = true;
     btn.textContent = 'Criando conta...';
-    
     try {
-      const { data, error } = await db.auth.signUp({
-        email,
-        password,
-        options: { data: { name } }
-      });
-      
+      const { data, error } = await db.auth.signUp({ email, password, options: { data: { name } } });
       if (error) throw error;
       
-      if (data.user) {
-        const { error: profileError } = await db
-          .from('profiles')
-          .upsert({
-            id: data.user.id,
-            name: name,
-            email: email
-          });
-        
-        if (profileError) throw profileError;
-      }
-
       if (data.user && !data.session) {
         infoDiv.textContent = 'Conta criada! Verifique seu e-mail para confirmar o cadastro antes de entrar.';
         infoDiv.classList.add('visible');
         return;
       }
-      
       currentUser = data.user;
       await carregarPerfil();
       await carregarFeed();
@@ -1280,52 +655,30 @@
 
   async function carregarPerfil() {
     if (!currentUser) return;
-    
-    const { data, error } = await db
-      .from('profiles')
-      .select('*')
-      .eq('id', currentUser.id)
-      .single();
-    
-    if (error) {
-      console.error('Erro ao carregar perfil:', error);
-      return;
-    }
-    
-    document.getElementById('profile-name').textContent = data.name;
-    document.getElementById('profile-email').textContent = data.email;
-    document.getElementById('profile-avatar').textContent = data.name.charAt(0).toUpperCase();
+    const { data, error } = await db.from('profiles').select('*').eq('id', currentUser.id).single();
+    if (error) { console.error('Erro ao carregar perfil:', error); return; }
+    document.getElementById('profile-name').textContent = data.name || 'Usuário';
+    document.getElementById('profile-email').textContent = data.email || currentUser.email;
+    document.getElementById('profile-avatar').textContent = (data.name || 'U').charAt(0).toUpperCase();
   }
 
   // ============ FEED ============
   async function carregarFeed() {
     const container = document.getElementById('feed-posts');
-    
     try {
-      const { data, error } = await db
-        .from('devotionals')
-        .select('*')
-        .eq('status', 'published')
-        .order('published_at', { ascending: false });
-      
+      const { data, error } = await db.from('devotionals').select('*').eq('status', 'published').order('published_at', { ascending: false });
       if (error) throw error;
-      
       if (!data || data.length === 0) {
         container.innerHTML = '<div class="loading">Nenhum devocional publicado ainda.</div>';
         return;
       }
-      
       container.innerHTML = data.map(post => `
         <div class="post-card" onclick="abrirPost('${escapeHTML(post.id)}')">
           <div class="meta">Devocional <span class="dot"></span> ${formatarData(post.published_at || post.created_at)}</div>
           <h3>${escapeHTML(post.title)}</h3>
           <p>${escapeHTML(post.body.substring(0, 150))}...</p>
           <div class="footer">
-            <span class="chip">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              Ler e conversar
-            </span>
-            ${post.audio_url ? `<span class="chip">🎧 Áudio</span>` : ''}
+            <span class="chip">Ler e conversar</span>
           </div>
         </div>
       `).join('');
@@ -1335,63 +688,109 @@
     }
   }
 
-  // ============ PLAYER DE ÁUDIO ============
-  const audioEl = document.getElementById('devotional-audio');
-  
-  function alternarAudio() {
-    if (!audioEl.src) return;
-    if (audioEl.paused) {
-      audioEl.play();
-      document.getElementById('icon-play').style.display = 'none';
-      document.getElementById('icon-pause').style.display = 'block';
-    } else {
-      audioEl.pause();
-      document.getElementById('icon-play').style.display = 'block';
-      document.getElementById('icon-pause').style.display = 'none';
+  // ============ PAINEL PUBLISHER ============
+  async function carregarPainelPublisher() {
+    const container = document.getElementById('publisher-posts');
+    try {
+      const { data, error } = await db.from('devotionals').select('*').order('created_at', { ascending: false });
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="loading">Você ainda não publicou nada.</div>';
+        return;
+      }
+      container.innerHTML = data.map(post => `
+        <div class="post-admin">
+          <div class="pa-head">
+            <div class="pa-title">${escapeHTML(post.title)}</div>
+            <span class="status ${post.status === 'published' ? 'published' : 'draft'}">${post.status === 'published' ? 'Publicado' : 'Rascunho'}</span>
+          </div>
+          <div class="text-muted" style="font-size: 12px; color: var(--muted);">
+            ${post.published_at ? 'Publicado ' + formatarData(post.published_at) : 'Criado ' + formatarData(post.created_at)}
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      console.error('Erro ao carregar painel:', error);
+      container.innerHTML = '<div class="loading">Erro ao carregar painel.</div>';
     }
   }
 
-  function pararAudio() {
-    audioEl.pause();
-    audioEl.currentTime = 0;
-    document.getElementById('icon-play').style.display = 'block';
-    document.getElementById('icon-pause').style.display = 'none';
-    document.getElementById('audio-progress').style.width = '0%';
+  function abrirEditor() {
+    document.getElementById('editor-title').value = '';
+    document.getElementById('editor-subtitle').value = '';
+    document.getElementById('editor-body').value = '';
+    go('editor');
   }
 
+  async function salvarDevocional() {
+    const title = document.getElementById('editor-title').value.trim();
+    const subtitle = document.getElementById('editor-subtitle').value.trim();
+    const body = document.getElementById('editor-body').value.trim();
+    const btn = document.getElementById('btn-publicar');
+
+    if (!title || !body) {
+      alert('Por favor, preencha o título e o texto do devocional.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Publicando...';
+
+    try {
+      const { error } = await db.from('devotionals').insert({
+        title: title,
+        subtitle: subtitle,
+        body: body,
+        status: 'published',
+        published_at: new Date().toISOString()
+      });
+
+      if (error) throw error;
+
+      alert('Devocional publicado com sucesso!');
+      await carregarFeed();
+      go('publisher');
+    } catch (error) {
+      console.error('Erro ao publicar:', error);
+      alert('Erro ao publicar devocional: ' + error.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Publicar agora';
+    }
+  }
+
+  // ============ PLAYER DE ÁUDIO ============
+  const audioEl = document.getElementById('devotional-audio');
+  function alternarAudio() {
+    if (!audioEl.src) return;
+    if (audioEl.paused) { audioEl.play(); document.getElementById('icon-play').style.display = 'none'; document.getElementById('icon-pause').style.display = 'block'; }
+    else { audioEl.pause(); document.getElementById('icon-play').style.display = 'block'; document.getElementById('icon-pause').style.display = 'none'; }
+  }
+  function pararAudio() {
+    audioEl.pause(); audioEl.currentTime = 0;
+    document.getElementById('icon-play').style.display = 'block'; document.getElementById('icon-pause').style.display = 'none';
+    document.getElementById('audio-progress').style.width = '0%';
+  }
   function adiantarAudio(event) {
     if (!audioEl.duration) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const ratio = (event.clientX - rect.left) / rect.width;
-    audioEl.currentTime = ratio * audioEl.duration;
+    audioEl.currentTime = ((event.clientX - rect.left) / rect.width) * audioEl.duration;
   }
-
   audioEl.addEventListener('timeupdate', () => {
     if (!audioEl.duration) return;
-    const pct = (audioEl.currentTime / audioEl.duration) * 100;
-    document.getElementById('audio-progress').style.width = `${pct}%`;
+    document.getElementById('audio-progress').style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
     const mins = Math.floor(audioEl.currentTime / 60);
     const secs = Math.floor(audioEl.currentTime % 60).toString().padStart(2, '0');
     document.getElementById('audio-time').textContent = `${mins}:${secs}`;
   });
-
   audioEl.addEventListener('ended', pararAudio);
 
   // ============ POST DETAIL ============
   async function abrirPost(postId) {
     currentPost = postId;
     pararAudio();
-    
-    const { data: post, error } = await db
-      .from('devotionals')
-      .select('*')
-      .eq('id', postId)
-      .single();
-    
-    if (error) {
-      console.error('Erro ao carregar post:', error);
-      return;
-    }
+    const { data: post, error } = await db.from('devotionals').select('*').eq('id', postId).single();
+    if (error) { console.error('Erro ao carregar post:', error); return; }
     
     document.getElementById('post-header').innerHTML = `
       <div class="meta">Devocional · ${formatarData(post.published_at || post.created_at)}</div>
@@ -1399,7 +798,6 @@
       ${post.subtitle ? `<div class="subtitle">${escapeHTML(post.subtitle)}</div>` : ''}
     `;
 
-    // Configurar Player se existir audio_url
     const playerBox = document.getElementById('audio-player-box');
     if (post.audio_url) {
       audioEl.src = post.audio_url;
@@ -1410,11 +808,7 @@
       playerBox.style.display = 'none';
     }
     
-    const paragrafos = post.body
-      .split('\n\n')
-      .filter(p => p.trim() !== '')
-      .map(p => `<p>${escapeHTML(p)}</p>`)
-      .join('');
+    const paragrafos = post.body.split('\n\n').filter(p => p.trim() !== '').map(p => `<p>${escapeHTML(p)}</p>`).join('');
     document.getElementById('post-body').innerHTML = paragrafos;
     
     await carregarGruposDoUsuario();
@@ -1440,46 +834,20 @@
         </div>
       `;
     }
-    
     go('post');
   }
 
   async function carregarGruposDoUsuario() {
     if (!currentUser) return;
-    const { data, error } = await db
-      .from('group_members')
-      .select(`
-        group_id,
-        role,
-        groups (
-          id,
-          name,
-          invite_code
-        )
-      `)
-      .eq('user_id', currentUser.id);
-    
-    if (error) {
-      console.error('Erro ao carregar grupos:', error);
-      userGroups = [];
-      return;
-    }
-    
-    userGroups = (data || [])
-      .filter(m => m.groups)
-      .map(m => ({
-        group_id: m.group_id,
-        role: m.role,
-        name: m.groups.name,
-        invite_code: m.groups.invite_code
-      }));
+    const { data, error } = await db.from('group_members').select(`group_id, role, groups (id, name, invite_code)`).eq('user_id', currentUser.id);
+    if (error) { console.error('Erro ao carregar grupos:', error); userGroups = []; return; }
+    userGroups = (data || []).filter(m => m.groups).map(m => ({ group_id: m.group_id, role: m.role, name: m.groups.name, invite_code: m.groups.invite_code }));
   }
 
   function renderizarAbasDeGrupos() {
     const container = document.getElementById('group-tabs');
     container.innerHTML = userGroups.map(g => `
-      <button type="button" class="group-tab ${g.group_id === currentGroupTab ? 'active' : ''}" 
-              onclick="trocarGrupo('${escapeHTML(g.group_id)}')">
+      <button type="button" class="group-tab ${g.group_id === currentGroupTab ? 'active' : ''}" onclick="trocarGrupo('${escapeHTML(g.group_id)}')">
         <span class="mini-avatar">${escapeHTML(g.name.charAt(0).toUpperCase())}</span>
         ${escapeHTML(g.name)}
       </button>
@@ -1494,34 +862,13 @@
 
   async function carregarComentarios() {
     if (!currentPost || !currentGroupTab) return;
-    
     const container = document.getElementById('comments-container');
     container.innerHTML = '<div class="loading"><div class="spinner"></div>Carregando conversa...</div>';
-    
-    const { data, error } = await db
-      .from('comments')
-      .select(`
-        *,
-        profiles (
-          name
-        )
-      `)
-      .eq('devotional_id', currentPost)
-      .eq('group_id', currentGroupTab)
-      .order('created_at', { ascending: true });
-    
-    if (error) {
-      console.error('Erro ao carregar comentários:', error);
-      container.innerHTML = '<div class="loading">Erro ao carregar comentários.</div>';
-      return;
-    }
+    const { data, error } = await db.from('comments').select(`*, profiles (name)`).eq('devotional_id', currentPost).eq('group_id', currentGroupTab).order('created_at', { ascending: true });
+    if (error) { console.error('Erro ao carregar comentários:', error); container.innerHTML = '<div class="loading">Erro ao carregar comentários.</div>'; return; }
     
     document.getElementById('comment-count').textContent = `${data.length} ${data.length === 1 ? 'comentário' : 'comentários'}`;
-    
-    if (data.length === 0) {
-      container.innerHTML = '<div class="loading">Nenhuma partilha ainda neste grupo. Seja o primeiro!</div>';
-      return;
-    }
+    if (data.length === 0) { container.innerHTML = '<div class="loading">Nenhuma partilha ainda neste grupo. Seja o primeiro!</div>'; return; }
     
     container.innerHTML = data.map(c => {
       const authorName = c.profiles?.name || 'Membro';
@@ -1544,158 +891,71 @@
     const input = document.getElementById('comment-input');
     const btn = document.getElementById('btn-send-comment');
     const texto = input.value.trim();
-    
     if (!texto || !currentPost || !currentGroupTab) return;
-    
     btn.disabled = true;
     try {
-      const { error } = await db
-        .from('comments')
-        .insert({
-          devotional_id: currentPost,
-          group_id: currentGroupTab,
-          user_id: currentUser.id,
-          text: texto
-        });
-      
+      const { error } = await db.from('comments').insert({ devotional_id: currentPost, group_id: currentGroupTab, user_id: currentUser.id, text: texto });
       if (error) throw error;
-      
       input.value = '';
       await carregarComentarios();
     } catch (error) {
       console.error('Erro ao enviar comentário:', error);
       alert('Não foi possível enviar o comentário.');
-    } finally {
-      btn.disabled = false;
-    }
+    } finally { btn.disabled = false; }
   }
 
   document.getElementById('comment-input').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      enviarComentario();
-    }
+    if (e.key === 'Enter') { e.preventDefault(); enviarComentario(); }
   });
 
-  // ============ GRUPOS (LISTAR, CRIAR E ENTRAR) ============
+  // ============ GRUPOS ============
   function abrirModalGrupo(tipo) {
     fecharModaisGrupo();
-    if (tipo === 'criar') {
-      document.getElementById('box-criar-grupo').classList.add('visible');
-      document.getElementById('novo-grupo-nome').focus();
-    } else {
-      document.getElementById('box-entrar-grupo').classList.add('visible');
-      document.getElementById('codigo-convite-input').focus();
-    }
+    if (tipo === 'criar') { document.getElementById('box-criar-grupo').classList.add('visible'); document.getElementById('novo-grupo-nome').focus(); }
+    else { document.getElementById('box-entrar-grupo').classList.add('visible'); document.getElementById('codigo-convite-input').focus(); }
   }
-
   function fecharModaisGrupo() {
     document.getElementById('box-criar-grupo').classList.remove('visible');
     document.getElementById('box-entrar-grupo').classList.remove('visible');
     document.getElementById('novo-grupo-nome').value = '';
     document.getElementById('codigo-convite-input').value = '';
   }
-
   function gerarCodigoConvite() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let code = '';
-    for (let i = 0; i < 6; i++) {
-      code += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
+    for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
     return code;
   }
-
   async function criarGrupo() {
     const nome = document.getElementById('novo-grupo-nome').value.trim();
     const btn = document.getElementById('btn-confirmar-criar');
     if (!nome || !currentUser) return;
-
-    btn.disabled = true;
-    btn.textContent = 'Criando...';
-
+    btn.disabled = true; btn.textContent = 'Criando...';
     try {
       const inviteCode = gerarCodigoConvite();
-
-      const { data: novoGrupo, error: groupError } = await db
-        .from('groups')
-        .insert({
-          name: nome,
-          invite_code: inviteCode,
-          created_by: currentUser.id
-        })
-        .select()
-        .single();
-
+      const { data: novoGrupo, error: groupError } = await db.from('groups').insert({ name: nome, invite_code: inviteCode, created_by: currentUser.id }).select().single();
       if (groupError) throw groupError;
-
-      const { error: memberError } = await db
-        .from('group_members')
-        .insert({
-          group_id: novoGrupo.id,
-          user_id: currentUser.id,
-          role: 'admin'
-        });
-
+      const { error: memberError } = await db.from('group_members').insert({ group_id: novoGrupo.id, user_id: currentUser.id, role: 'admin' });
       if (memberError) throw memberError;
-
       fecharModaisGrupo();
       await carregarGrupos();
-    } catch (error) {
-      console.error('Erro ao criar grupo:', error);
-      alert('Não foi possível criar o grupo: ' + error.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Criar';
-    }
+    } catch (error) { console.error('Erro ao criar grupo:', error); alert('Não foi possível criar o grupo: ' + error.message); } finally { btn.disabled = false; btn.textContent = 'Criar'; }
   }
-
   async function entrarNoGrupo() {
     const codigo = document.getElementById('codigo-convite-input').value.trim().toUpperCase();
     const btn = document.getElementById('btn-confirmar-entrar');
     if (!codigo || !currentUser) return;
-
-    btn.disabled = true;
-    btn.textContent = 'Buscando...';
-
+    btn.disabled = true; btn.textContent = 'Buscando...';
     try {
-      const { data: grupo, error: findError } = await db
-        .from('groups')
-        .select('id, name, max_members')
-        .eq('invite_code', codigo)
-        .single();
-
-      if (findError || !grupo) {
-        alert('Código de convite inválido ou grupo não encontrado.');
-        return;
-      }
-
-      if (userGroups.some(g => g.group_id === grupo.id)) {
-        alert('Você já participa deste grupo.');
-        fecharModaisGrupo();
-        return;
-      }
-
-      const { error: joinError } = await db
-        .from('group_members')
-        .insert({
-          group_id: grupo.id,
-          user_id: currentUser.id,
-          role: 'member'
-        });
-
+      const { data: grupo, error: findError } = await db.from('groups').select('id, name').eq('invite_code', codigo).single();
+      if (findError || !grupo) { alert('Código de convite inválido ou grupo não encontrado.'); return; }
+      if (userGroups.some(g => g.group_id === grupo.id)) { alert('Você já participa deste grupo.'); fecharModaisGrupo(); return; }
+      const { error: joinError } = await db.from('group_members').insert({ group_id: grupo.id, user_id: currentUser.id, role: 'member' });
       if (joinError) throw joinError;
-
       fecharModaisGrupo();
       await carregarGrupos();
-    } catch (error) {
-      console.error('Erro ao entrar no grupo:', error);
-      alert('Não foi possível entrar no grupo: ' + error.message);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Entrar';
-    }
+    } catch (error) { console.error('Erro ao entrar no grupo:', error); alert('Não foi possível entrar no grupo: ' + error.message); } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
   }
-
   function copiarCodigo(codigo, btnEl) {
     navigator.clipboard.writeText(codigo).then(() => {
       const original = btnEl.textContent;
@@ -1703,15 +963,10 @@
       setTimeout(() => { btnEl.textContent = original; }, 1500);
     });
   }
-
   async function carregarGrupos() {
     const container = document.getElementById('groups-container');
     await carregarGruposDoUsuario();
-    
-    if (userGroups.length === 0) {
-      container.innerHTML = '<div class="loading">Você ainda não participa de nenhum grupo.<br>Crie um abaixo ou entre usando um código de convite.</div>';
-      return;
-    }
+    if (userGroups.length === 0) { container.innerHTML = '<div class="loading">Você ainda não participa de nenhum grupo.<br>Crie um abaixo ou entre usando um código de convite.</div>'; return; }
     
     const adminGroups = userGroups.filter(g => g.role === 'admin');
     const memberGroups = userGroups.filter(g => g.role === 'member');
@@ -1732,7 +987,6 @@
           `).join('')}
         </div>
       ` : ''}
-      
       ${memberGroups.length > 0 ? `
         <div class="groups-section">
           <div class="section-label">Você participa</div>
@@ -1757,7 +1011,6 @@
     const d = new Date(data);
     const agora = new Date();
     const diff = Math.floor((agora - d) / 1000);
-    
     if (diff < 60) return 'agora';
     if (diff < 3600) return `há ${Math.floor(diff / 60)}min`;
     if (diff < 86400) return `há ${Math.floor(diff / 3600)}h`;
@@ -1769,20 +1022,12 @@
   db.auth.getSession().then(({ data: { session } }) => {
     if (session) {
       currentUser = session.user;
-      carregarPerfil().then(() => {
-        carregarFeed();
-        go('feed');
-      });
-    } else {
-      go('login');
-    }
+      carregarPerfil().then(() => { carregarFeed(); go('feed'); });
+    } else { go('login'); }
   });
 
   db.auth.onAuthStateChange((event, session) => {
-    if (event === 'SIGNED_OUT') {
-      currentUser = null;
-      go('login');
-    }
+    if (event === 'SIGNED_OUT') { currentUser = null; go('login'); }
   });
 </script>
 
