@@ -28,7 +28,6 @@
   .side h1 { font-family: var(--serif); font-size: 42px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
   .side h1 span { color: var(--accent); }
   .side .tagline { font-size: 14px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 24px; font-style: italic; font-family: var(--serif); }
-  .side .hint { font-size: 13px; line-height: 1.6; color: var(--ink-soft); padding: 14px 16px; background: rgba(255,255,255,0.6); border-radius: 12px; border: 1px solid rgba(237,229,218,0.9); margin-bottom: 16px; }
 
   /* ============ PHONE ============ */
   .phone { width: 390px; height: 844px; background: #0F0D0B; border-radius: 48px; padding: 12px; box-shadow: 0 40px 80px rgba(30,24,19,0.25), 0 12px 24px rgba(30,24,19,0.15), inset 0 0 0 2px #2A231E; position: relative; flex-shrink: 0; }
@@ -92,6 +91,8 @@
   .post-body p:first-of-type::first-letter { font-size: 52px; font-weight: 600; float: left; line-height: 0.9; padding: 6px 10px 0 0; color: var(--accent); font-family: var(--serif); }
   .post-body blockquote { border-left: 3px solid var(--accent); padding-left: 16px; margin: 20px 0; font-style: italic; color: var(--ink-soft); }
   .post-body h2 { font-size: 24px; margin: 24px 0 12px; font-weight: 600; }
+  /* ESTILO DA IMAGEM NO POST */
+  .post-body img { width: 100%; height: auto; border-radius: 12px; margin: 20px 0; display: block; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
 
   .divider-comments { padding: 20px 22px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
   .divider-comments h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
@@ -215,14 +216,18 @@
   .editor-body input[type="text"] { width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--ink); outline: none; }
   .editor-body input[type="text"]:first-of-type { font-family: var(--serif); font-size: 17px; font-weight: 500; }
   
-  .editor-toolbar { display: flex; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-bottom: none; border-radius: 10px 10px 0 0; flex-wrap: wrap; }
+  .editor-toolbar { display: flex; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-bottom: none; border-radius: 10px 10px 0 0; flex-wrap: wrap; align-items: center; }
   .editor-toolbar button { background: none; border: none; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--ink-soft); cursor: pointer; font-family: var(--ui); }
   .editor-toolbar button:hover { background: var(--line); color: var(--ink); }
+  /* Ícone de upload spinner */
+  .uploading-text { font-size: 11px; color: var(--accent); margin-left: auto; display: none; font-weight: 600; }
   
   .rich-editor { width: 100%; min-height: 250px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 0 0 10px 10px; font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); outline: none; overflow-y: auto; }
   .rich-editor:empty::before { content: attr(placeholder); color: var(--muted); pointer-events: none; display: block; }
   .rich-editor blockquote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 10px 0; font-style: italic; color: var(--ink-soft); }
   .rich-editor h2 { font-size: 20px; margin: 16px 0 8px; font-weight: 600; }
+  /* ESTILO DA IMAGEM NO EDITOR */
+  .rich-editor img { max-width: 100%; height: auto; border-radius: 8px; margin: 10px 0; display: block; }
 
   @media (max-width: 780px) {
     body { padding: 0; gap: 0; }
@@ -375,7 +380,6 @@
           <div class="label">Membros</div>
           <div id="gd-members-list"><div class="loading">Carregando...</div></div>
         </div>
-        <!-- BOTÃO EXCLUIR GRUPO (Só aparece para admin) -->
         <div class="action-buttons" id="gd-danger-zone" style="display: none;">
           <button class="btn-danger" id="btn-excluir-grupo">Excluir grupo permanentemente</button>
         </div>
@@ -400,7 +404,6 @@
           <div class="email" id="profile-email">...</div>
         </div>
         
-        <!-- BOTÃO MODO PUBLISHER (Oculto por padrão, JS mostra se for admin) -->
         <div class="publisher-toggle" id="publisher-toggle" onclick="go('publisher')" style="display: none;">
           <div class="pt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
           <div class="pt-info"><div class="pt-title">Modo Publisher</div><div class="pt-sub">Publicar e ver métricas</div></div>
@@ -426,7 +429,7 @@
         <div id="publisher-posts"><div class="loading">Carregando...</div></div>
       </section>
 
-      <!-- EDITOR COM FERRAMENTAS (RICH TEXT) -->
+      <!-- EDITOR COM FERRAMENTAS (RICH TEXT + IMAGEM) -->
       <section class="screen" id="editor">
         <div class="back-bar">
           <button onclick="go('publisher')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -444,8 +447,12 @@
               <button onclick="formatDoc('formatBlock', 'H2')" title="Título">H2</button>
               <button onclick="formatDoc('formatBlock', 'BLOCKQUOTE')" title="Citação">" "</button>
               <button onclick="formatDoc('insertUnorderedList')" title="Lista">• Lista</button>
+              <button onclick="document.getElementById('image-upload').click()" title="Inserir Imagem">🖼️ Foto</button>
+              <span class="uploading-text" id="upload-status">Enviando...</span>
             </div>
-            <!-- DIV contenteditable no lugar do textarea -->
+            <!-- Input invisível para upload de imagem -->
+            <input type="file" id="image-upload" accept="image/*" style="display:none;" onchange="uploadImagem(event)">
+            
             <div id="editor-body" class="rich-editor" contenteditable="true" placeholder="Comece a escrever..."></div>
           </div>
 
@@ -469,12 +476,12 @@
 <script>
   const SUPABASE_URL = 'https://lzsxjibuygxcihnrvfsv.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6c3hqaWJ1eWd4Y2lobnJ2ZnN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzA3NTAsImV4cCI6MjExMTQwNjc1MH0.LWKc9amYFP5BHu9nf0eifoMMwiRLI1_WeA-rkMko3PY';
-  const ADMIN_EMAIL = 'angelochocolati@gmail.com'; // E-mail com acesso ao Publisher
+  const ADMIN_EMAIL = 'angelochocolati@gmail.com'; // Seu e-mail de admin
   
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   let currentUser = null, currentPost = null, currentGroupTab = null, userGroups = [];
-  let editingPostId = null; // Variável para saber se estamos editando ou criando
+  let editingPostId = null;
   let currentGroupIdToDelete = null;
 
   function escapeHTML(str) {
@@ -486,7 +493,6 @@
   const tabMap = { feed: 'feed', groups: 'groups', notifs: 'notifs', profile: 'profile' };
 
   function go(id) {
-    // Bloqueio de Segurança: Impede novos usuários de acessarem o Publisher
     if ((id === 'publisher' || id === 'editor') && (!currentUser || currentUser.email !== ADMIN_EMAIL)) {
       alert('Acesso restrito ao administrador.');
       return;
@@ -505,6 +511,45 @@
     
     if (id === 'groups') carregarGrupos();
     if (id === 'publisher') carregarPainelPublisher();
+  }
+
+  // ============ UPLOAD DE IMAGEM NOVA FUNÇÃO ============
+  async function uploadImagem(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const statusSpan = document.getElementById('upload-status');
+    statusSpan.style.display = 'inline';
+    statusSpan.textContent = 'Enviando...';
+
+    try {
+      // Gerar nome único para o arquivo (timestamp + nome original limpo)
+      const fileExt = file.name.split('.').pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).substring(7)}.${fileExt}`;
+      
+      // Fazer o upload para o bucket 'imagens' no Supabase
+      const { data, error } = await db.storage
+        .from('imagens')
+        .upload(fileName, file);
+
+      if (error) throw error;
+
+      // Pegar a URL pública da imagem
+      const { data: urlData } = db.storage
+        .from('imagens')
+        .getPublicUrl(fileName);
+
+      // Inserir a imagem no editor, no local onde o cursor está
+      document.getElementById('editor-body').focus();
+      document.execCommand('insertImage', false, urlData.publicUrl);
+
+    } catch (error) {
+      console.error('Erro no upload:', error);
+      alert('Erro ao enviar imagem: ' + error.message + '\n\nVerifique se o bucket "imagens" foi criado como público no Supabase.');
+    } finally {
+      statusSpan.style.display = 'none';
+      event.target.value = ''; // Limpa o input para permitir escolher a mesma imagem novamente
+    }
   }
 
   // AUTH
@@ -553,7 +598,6 @@
     document.getElementById('profile-email').textContent = data?.email || currentUser.email;
     document.getElementById('profile-avatar').textContent = (data?.name || 'U').charAt(0).toUpperCase();
     
-    // Lógica que mostra ou esconde o botão do Publisher
     if (currentUser.email === ADMIN_EMAIL) {
       document.getElementById('publisher-toggle').style.display = 'flex';
     } else {
@@ -567,7 +611,7 @@
     const { data, error } = await db.from('devotionals').select('*').eq('status', 'published').order('published_at', { ascending: false });
     if (error || !data || data.length === 0) { container.innerHTML = '<div class="loading">Nenhum devocional publicado ainda.</div>'; return; }
     container.innerHTML = data.map(post => {
-      // Remove HTML da preview
+      // Cria um elemento temporário para extrair o texto puro (ignorando as tags HTML de imagem/negrito)
       const tempDiv = document.createElement("div");
       tempDiv.innerHTML = post.body;
       const plainText = tempDiv.textContent || tempDiv.innerText || "";
@@ -615,12 +659,11 @@
     if (postId) {
       label.textContent = "Editar Publicação";
       document.getElementById('btn-publicar').textContent = 'Salvar Alterações';
-      // Busca os dados antigos
       const { data } = await db.from('devotionals').select('*').eq('id', postId).single();
       if (data) {
         titleInput.value = data.title;
         subInput.value = data.subtitle || '';
-        bodyInput.innerHTML = data.body; // Usa innerHTML pro rich text
+        bodyInput.innerHTML = data.body;
       }
     } else {
       label.textContent = "Novo Devocional";
@@ -645,12 +688,10 @@
       const payload = { title, subtitle, body, status: 'published' };
       
       if (editingPostId) {
-        // Atualizar
         const { error } = await db.from('devotionals').update(payload).eq('id', editingPostId);
         if (error) throw error;
         alert('Publicação atualizada!');
       } else {
-        // Criar Novo
         payload.published_at = new Date().toISOString();
         const { error } = await db.from('devotionals').insert(payload);
         if (error) throw error;
@@ -668,7 +709,7 @@
     const { data: post, error } = await db.from('devotionals').select('*').eq('id', postId).single();
     if (error) return;
     document.getElementById('post-header').innerHTML = `<div class="meta">Devocional · ${formatarData(post.published_at)}</div><h1>${escapeHTML(post.title)}</h1>${post.subtitle ? `<div class="subtitle">${escapeHTML(post.subtitle)}</div>` : ''}`;
-    document.getElementById('post-body').innerHTML = post.body; // Renderiza HTML (Bold, Quotes, etc)
+    document.getElementById('post-body').innerHTML = post.body; 
     
     await carregarGruposDoUsuario();
     const composer = document.getElementById('comment-composer'), tabsContainer = document.getElementById('group-tabs');
@@ -792,7 +833,6 @@
     const list = document.getElementById('gd-members-list');
     list.innerHTML = '<div class="loading">Carregando membros...</div>';
     
-    // Lógica do botão de deletar
     const dangerZone = document.getElementById('gd-danger-zone');
     if (role === 'admin') {
       dangerZone.style.display = 'flex';
@@ -829,7 +869,6 @@
     btn.disabled = true; btn.textContent = 'Excluindo...';
     
     try {
-      // Deleta Comentários, Membros e o Grupo
       await db.from('comments').delete().eq('group_id', groupId);
       await db.from('group_members').delete().eq('group_id', groupId);
       const { error } = await db.from('groups').delete().eq('id', groupId);
