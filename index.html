@@ -87,16 +87,11 @@
   .post-header h1 { font-family: var(--serif); font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
   .post-header .subtitle { font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px; }
 
-  .player { margin: 0 22px 20px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; display: flex; align-items: center; gap: 14px; }
-  .play-btn { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .player-main { flex: 1; min-width: 0; }
-  .player-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
-  .progress-track { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; cursor: pointer; }
-  .progress-fill { height: 100%; background: var(--accent); width: 0%; border-radius: 2px; }
-
   .post-body { padding: 0 22px 24px; font-family: var(--serif); font-size: 17px; line-height: 1.75; color: var(--ink); }
   .post-body p { margin-bottom: 20px; }
   .post-body p:first-of-type::first-letter { font-size: 52px; font-weight: 600; float: left; line-height: 0.9; padding: 6px 10px 0 0; color: var(--accent); font-family: var(--serif); }
+  .post-body blockquote { border-left: 3px solid var(--accent); padding-left: 16px; margin: 20px 0; font-style: italic; color: var(--ink-soft); }
+  .post-body h2 { font-size: 24px; margin: 24px 0 12px; font-weight: 600; }
 
   .divider-comments { padding: 20px 22px 14px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; }
   .divider-comments h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); }
@@ -152,6 +147,7 @@
   .action-buttons { padding: 16px 22px 24px; display: flex; flex-direction: column; gap: 10px; }
   .btn-primary { padding: 14px; background: var(--accent); border: none; border-radius: 14px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .btn-secondary { padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn-danger { padding: 14px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 14px; color: #991B1B; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
   .group-modal-box { margin: 0 22px 16px; padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; display: none; flex-direction: column; gap: 12px; }
   .group-modal-box.visible { display: flex; }
@@ -180,17 +176,15 @@
   .member-row .m-role { font-size: 11px; color: var(--muted); }
   .member-row .m-role.admin { color: var(--accent); font-weight: 600; }
 
-  /* ============ NOTIFS ============ */
+  /* ============ NOTIFS & PROFILE & PUBLISHER ============ */
   .notif-list { padding: 8px 0 24px; }
   .notif-item { padding: 16px 22px; display: flex; gap: 12px; border-bottom: 1px solid var(--line); }
   .notif-icon { width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .notif-icon.unread { background: var(--accent); color: #fff; }
   .notif-body { flex: 1; }
   .notif-body .n-title { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
   .notif-body .n-text { font-size: 13px; line-height: 1.45; color: var(--ink-soft); }
   .notif-body .n-time { font-size: 11px; color: var(--muted); margin-top: 4px; }
 
-  /* ============ PROFILE & PUBLISHER ============ */
   .profile-hero { padding: 28px 22px 20px; text-align: center; border-bottom: 1px solid var(--line); }
   .profile-hero .avatar-lg { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #8B3A1F); color: #fff; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 32px; font-weight: 600; }
   .profile-hero h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 4px; }
@@ -207,18 +201,28 @@
   .publisher-toggle .pt-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
   .publisher-toggle .pt-sub { font-size: 11px; opacity: 0.7; }
 
-  .post-admin { padding: 16px 22px; border-bottom: 1px solid var(--line); }
-  .post-admin .pa-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-  .post-admin .pa-title { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); }
+  .post-admin { padding: 16px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+  .post-admin .pa-info { flex: 1; }
+  .post-admin .pa-title { font-family: var(--serif); font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px;}
   .post-admin .status { font-size: 10px; text-transform: uppercase; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
   .status.published { background: #E5F0E5; color: var(--success); }
+  .btn-edit { background: var(--accent-soft); color: var(--accent); border: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
+  /* ============ RICH EDITOR ============ */
   .editor-body { padding: 20px 22px; }
   .editor-body .field { margin-bottom: 20px; }
   .editor-body label { display: block; font-size: 11px; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
-  .editor-body input[type="text"], .editor-body textarea { width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-family: var(--ui); font-size: 14px; color: var(--ink); outline: none; }
-  .editor-body input[type="text"] { font-family: var(--serif); font-size: 17px; font-weight: 500; }
-  .editor-body textarea { min-height: 180px; line-height: 1.6; }
+  .editor-body input[type="text"] { width: 100%; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; color: var(--ink); outline: none; }
+  .editor-body input[type="text"]:first-of-type { font-family: var(--serif); font-size: 17px; font-weight: 500; }
+  
+  .editor-toolbar { display: flex; gap: 4px; padding: 8px; background: var(--surface); border: 1px solid var(--line); border-bottom: none; border-radius: 10px 10px 0 0; flex-wrap: wrap; }
+  .editor-toolbar button { background: none; border: none; padding: 6px 10px; border-radius: 6px; font-size: 14px; color: var(--ink-soft); cursor: pointer; font-family: var(--ui); }
+  .editor-toolbar button:hover { background: var(--line); color: var(--ink); }
+  
+  .rich-editor { width: 100%; min-height: 250px; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 0 0 10px 10px; font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--ink); outline: none; overflow-y: auto; }
+  .rich-editor:empty::before { content: attr(placeholder); color: var(--muted); pointer-events: none; display: block; }
+  .rich-editor blockquote { border-left: 3px solid var(--accent); padding-left: 12px; margin: 10px 0; font-style: italic; color: var(--ink-soft); }
+  .rich-editor h2 { font-size: 20px; margin: 16px 0 8px; font-weight: 600; }
 
   @media (max-width: 780px) {
     body { padding: 0; gap: 0; }
@@ -257,14 +261,8 @@
           </div>
           <div class="auth-error" id="login-error"></div>
           <form class="auth-form" id="login-form">
-            <div class="field">
-              <label>E-mail</label>
-              <input type="email" id="login-email" placeholder="seu@email.com" required>
-            </div>
-            <div class="field">
-              <label>Senha</label>
-              <input type="password" id="login-password" placeholder="••••••••" required>
-            </div>
+            <div class="field"><label>E-mail</label><input type="email" id="login-email" placeholder="seu@email.com" required></div>
+            <div class="field"><label>Senha</label><input type="password" id="login-password" placeholder="••••••••" required></div>
             <button type="submit" class="btn-primary" id="login-submit">Entrar</button>
           </form>
           <div class="auth-switch">Não tem conta? <button type="button" onclick="go('register')">Criar conta</button></div>
@@ -303,23 +301,12 @@
       <!-- POST DETAIL -->
       <section class="screen" id="post">
         <div class="back-bar">
-          <button type="button" onclick="pararAudio(); go('feed')">
+          <button type="button" onclick="go('feed')">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
           </button>
           <span class="bar-label">Voltar ao feed</span>
         </div>
         <div class="post-header" id="post-header"></div>
-        <div class="player" id="audio-player-box" style="display: none;">
-          <button type="button" class="play-btn" onclick="alternarAudio()">
-            <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-          </button>
-          <div class="player-main">
-            <div class="player-label"><span>Ouvir leitura</span><span id="audio-time">0:00</span></div>
-            <div class="progress-track" onclick="adiantarAudio(event)"><div class="progress-fill" id="audio-progress"></div></div>
-          </div>
-          <audio id="devotional-audio" preload="metadata"></audio>
-        </div>
         <div class="post-body" id="post-body"></div>
         <div class="divider-comments">
           <h4>Conversa</h4>
@@ -361,7 +348,7 @@
         </div>
       </section>
 
-      <!-- GROUP DETAIL (NOVO) -->
+      <!-- GROUP DETAIL -->
       <section class="screen" id="group-detail">
         <div class="back-bar">
           <button onclick="go('groups')">
@@ -369,57 +356,38 @@
           </button>
           <span class="bar-label">Voltar aos grupos</span>
         </div>
-
         <div class="group-hero">
           <div class="big-avatar" id="gd-avatar">G</div>
           <h2 id="gd-title">Grupo</h2>
           <div class="subtitle" id="gd-subtitle">Carregando...</div>
         </div>
-
         <div class="info-block">
           <div class="label">Código de convite</div>
           <div class="invite-box">
             <div class="invite-input" id="gd-invite-code">...</div>
-            <button class="invite-copy" onclick="copiarCodigo('gd')">
+            <button class="invite-copy" onclick="copiarCodigo()">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               Copiar
             </button>
           </div>
         </div>
-
         <div class="info-block" style="border-bottom: none;">
           <div class="label">Membros</div>
-          <div id="gd-members-list">
-            <div class="loading">Carregando membros...</div>
-          </div>
+          <div id="gd-members-list"><div class="loading">Carregando...</div></div>
+        </div>
+        <!-- BOTÃO EXCLUIR GRUPO (Só aparece para admin) -->
+        <div class="action-buttons" id="gd-danger-zone" style="display: none;">
+          <button class="btn-danger" id="btn-excluir-grupo">Excluir grupo permanentemente</button>
         </div>
       </section>
 
-      <!-- NOTIFICAÇÕES (NOVO) -->
+      <!-- NOTIFICAÇÕES -->
       <section class="screen" id="notifs">
-        <div class="screen-header">
-          <div class="screen-title">Notificações</div>
-        </div>
+        <div class="screen-header"><div class="screen-title">Notificações</div></div>
         <div class="notif-list">
           <div class="notif-item">
-            <div class="notif-icon unread">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            </div>
-            <div class="notif-body">
-              <div class="n-title">Novo devocional publicado</div>
-              <div class="n-text">Venha conferir as novidades no feed.</div>
-              <div class="n-time">há 2 horas</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <div class="notif-body">
-              <div class="n-title">Novo comentário</div>
-              <div class="n-text">Alguém respondeu no seu grupo.</div>
-              <div class="n-time">há 1 dia</div>
-            </div>
+            <div class="notif-icon unread"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+            <div class="notif-body"><div class="n-title">Novo devocional</div><div class="n-text">Venha conferir as novidades no feed.</div><div class="n-time">há 2 horas</div></div>
           </div>
         </div>
       </section>
@@ -431,21 +399,17 @@
           <h2 id="profile-name">Carregando...</h2>
           <div class="email" id="profile-email">...</div>
         </div>
-        <div class="publisher-toggle" onclick="go('publisher')">
-          <div class="pt-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-          </div>
-          <div class="pt-info">
-            <div class="pt-title">Modo Publisher</div>
-            <div class="pt-sub">Publicar e ver métricas</div>
-          </div>
+        
+        <!-- BOTÃO MODO PUBLISHER (Oculto por padrão, JS mostra se for admin) -->
+        <div class="publisher-toggle" id="publisher-toggle" onclick="go('publisher')" style="display: none;">
+          <div class="pt-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+          <div class="pt-info"><div class="pt-title">Modo Publisher</div><div class="pt-sub">Publicar e ver métricas</div></div>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" opacity="0.6"><path d="M9 18l6-6-6-6"/></svg>
         </div>
+
         <div class="list-menu">
           <button type="button" class="menu-item" onclick="fazerLogout()">
-            <div class="mi-icon" style="background: #F5E1DC;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-            </div>
+            <div class="mi-icon" style="background: #F5E1DC;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></div>
             <div class="mi-text" style="color: var(--accent);">Sair da conta</div>
           </button>
         </div>
@@ -454,34 +418,39 @@
       <!-- PUBLISHER -->
       <section class="screen" id="publisher">
         <div class="back-bar">
-          <button onclick="go('profile')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
+          <button onclick="go('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
           <span class="bar-label">Modo Publisher</span>
         </div>
-        <div style="padding: 4px 22px 16px;">
-          <div class="screen-title" style="font-size: 26px;">Painel</div>
-        </div>
-        <div style="padding: 0 22px 16px;">
-          <button class="btn-primary" onclick="abrirEditor()">+ Publicar novo devocional</button>
-        </div>
+        <div style="padding: 4px 22px 16px;"><div class="screen-title" style="font-size: 26px;">Painel</div></div>
+        <div style="padding: 0 22px 16px;"><button class="btn-primary" onclick="abrirEditor()">+ Publicar novo devocional</button></div>
         <div id="publisher-posts"><div class="loading">Carregando...</div></div>
       </section>
 
-      <!-- EDITOR -->
+      <!-- EDITOR COM FERRAMENTAS (RICH TEXT) -->
       <section class="screen" id="editor">
         <div class="back-bar">
-          <button onclick="go('publisher')">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-          <span class="bar-label">Novo devocional</span>
+          <button onclick="go('publisher')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <span class="bar-label" id="editor-title-label">Novo devocional</span>
         </div>
         <div class="editor-body">
           <div class="field"><label>Título</label><input type="text" id="editor-title" placeholder="Ex: O deserto antes da promessa"></div>
           <div class="field"><label>Subtítulo (opcional)</label><input type="text" id="editor-subtitle" placeholder="Um respiro em uma linha"></div>
-          <div class="field"><label>Texto do devocional</label><textarea id="editor-body" placeholder="Comece a escrever..."></textarea></div>
+          
+          <div class="field">
+            <label>Texto do devocional</label>
+            <div class="editor-toolbar">
+              <button onclick="formatDoc('bold')" title="Negrito"><b>B</b></button>
+              <button onclick="formatDoc('italic')" title="Itálico"><i>I</i></button>
+              <button onclick="formatDoc('formatBlock', 'H2')" title="Título">H2</button>
+              <button onclick="formatDoc('formatBlock', 'BLOCKQUOTE')" title="Citação">" "</button>
+              <button onclick="formatDoc('insertUnorderedList')" title="Lista">• Lista</button>
+            </div>
+            <!-- DIV contenteditable no lugar do textarea -->
+            <div id="editor-body" class="rich-editor" contenteditable="true" placeholder="Comece a escrever..."></div>
+          </div>
+
           <div class="action-buttons" style="padding: 12px 0 24px;">
-            <button class="btn-primary" id="btn-publicar" onclick="salvarDevocional()">Publicar agora</button>
+            <button class="btn-primary" id="btn-publicar" onclick="salvarDevocional()">Salvar Publicação</button>
           </div>
         </div>
       </section>
@@ -489,22 +458,10 @@
 
     <!-- TAB BAR -->
     <nav class="tab-bar" id="tab-bar">
-      <button type="button" class="tab active" onclick="go('feed')" data-tab="feed">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
-        Início
-      </button>
-      <button type="button" class="tab" onclick="go('groups')" data-tab="groups">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        Grupos
-      </button>
-      <button type="button" class="tab" onclick="go('notifs')" data-tab="notifs">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        Notificações
-      </button>
-      <button type="button" class="tab" onclick="go('profile')" data-tab="profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        Perfil
-      </button>
+      <button type="button" class="tab active" onclick="go('feed')" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>Início</button>
+      <button type="button" class="tab" onclick="go('groups')" data-tab="groups"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Grupos</button>
+      <button type="button" class="tab" onclick="go('notifs')" data-tab="notifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>Notificações</button>
+      <button type="button" class="tab" onclick="go('profile')" data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</button>
     </nav>
   </div>
 </div>
@@ -512,10 +469,13 @@
 <script>
   const SUPABASE_URL = 'https://lzsxjibuygxcihnrvfsv.supabase.co';
   const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx6c3hqaWJ1eWd4Y2lobnJ2ZnN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4MzA3NTAsImV4cCI6MjExMTQwNjc1MH0.LWKc9amYFP5BHu9nf0eifoMMwiRLI1_WeA-rkMko3PY';
+  const ADMIN_EMAIL = 'angelochocolati@gmail.com'; // E-mail com acesso ao Publisher
   
   const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
   let currentUser = null, currentPost = null, currentGroupTab = null, userGroups = [];
+  let editingPostId = null; // Variável para saber se estamos editando ou criando
+  let currentGroupIdToDelete = null;
 
   function escapeHTML(str) {
     if (!str) return '';
@@ -526,14 +486,23 @@
   const tabMap = { feed: 'feed', groups: 'groups', notifs: 'notifs', profile: 'profile' };
 
   function go(id) {
+    // Bloqueio de Segurança: Impede novos usuários de acessarem o Publisher
+    if ((id === 'publisher' || id === 'editor') && (!currentUser || currentUser.email !== ADMIN_EMAIL)) {
+      alert('Acesso restrito ao administrador.');
+      return;
+    }
+
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const el = document.getElementById(id);
     if (el) { el.classList.add('active'); el.scrollTop = 0; }
+    
     const tabBar = document.getElementById('tab-bar');
     if (screensWithTab.includes(id)) tabBar.classList.add('visible'); else tabBar.classList.remove('visible');
+    
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     const activeTab = tabMap[id];
     if (activeTab) { const t = document.querySelector(`.tab[data-tab="${activeTab}"]`); if (t) t.classList.add('active'); }
+    
     if (id === 'groups') carregarGrupos();
     if (id === 'publisher') carregarPainelPublisher();
   }
@@ -575,7 +544,7 @@
     } finally { btn.disabled = false; btn.textContent = 'Criar conta'; }
   });
 
-  async function fazerLogout() { pararAudio(); await db.auth.signOut(); currentUser = null; userGroups = []; go('login'); }
+  async function fazerLogout() { await db.auth.signOut(); currentUser = null; userGroups = []; go('login'); }
 
   async function carregarPerfil() {
     if (!currentUser) return;
@@ -583,6 +552,13 @@
     document.getElementById('profile-name').textContent = data?.name || 'Usuário';
     document.getElementById('profile-email').textContent = data?.email || currentUser.email;
     document.getElementById('profile-avatar').textContent = (data?.name || 'U').charAt(0).toUpperCase();
+    
+    // Lógica que mostra ou esconde o botão do Publisher
+    if (currentUser.email === ADMIN_EMAIL) {
+      document.getElementById('publisher-toggle').style.display = 'flex';
+    } else {
+      document.getElementById('publisher-toggle').style.display = 'none';
+    }
   }
 
   // FEED
@@ -590,63 +566,110 @@
     const container = document.getElementById('feed-posts');
     const { data, error } = await db.from('devotionals').select('*').eq('status', 'published').order('published_at', { ascending: false });
     if (error || !data || data.length === 0) { container.innerHTML = '<div class="loading">Nenhum devocional publicado ainda.</div>'; return; }
-    container.innerHTML = data.map(post => `
+    container.innerHTML = data.map(post => {
+      // Remove HTML da preview
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = post.body;
+      const plainText = tempDiv.textContent || tempDiv.innerText || "";
+      
+      return `
       <div class="post-card" onclick="abrirPost('${escapeHTML(post.id)}')">
         <div class="meta">Devocional <span class="dot"></span> ${formatarData(post.published_at || post.created_at)}</div>
         <h3>${escapeHTML(post.title)}</h3>
-        <p>${escapeHTML(post.body.substring(0, 150))}...</p>
+        <p>${escapeHTML(plainText.substring(0, 150))}...</p>
         <div class="footer"><span class="chip">Ler e conversar</span></div>
       </div>
-    `).join('');
+    `}).join('');
   }
 
-  // PUBLISHER E EDITOR
+  // PUBLISHER E EDITOR RICH TEXT
+  function formatDoc(cmd, value = null) {
+    document.execCommand(cmd, false, value);
+    document.getElementById('editor-body').focus();
+  }
+
   async function carregarPainelPublisher() {
     const container = document.getElementById('publisher-posts');
     const { data, error } = await db.from('devotionals').select('*').order('created_at', { ascending: false });
     if (error || !data || data.length === 0) { container.innerHTML = '<div class="loading">Nenhum post ainda.</div>'; return; }
     container.innerHTML = data.map(post => `
       <div class="post-admin">
-        <div class="pa-head">
+        <div class="pa-info">
           <div class="pa-title">${escapeHTML(post.title)}</div>
-          <span class="status published">Publicado</span>
+          <div style="font-size: 12px; color: var(--muted); margin-top:4px;">
+            <span class="status published">Publicado</span> · ${formatarData(post.created_at)}
+          </div>
         </div>
-        <div class="text-muted" style="font-size: 12px; color: var(--muted);">${formatarData(post.created_at)}</div>
+        <button class="btn-edit" onclick="abrirEditor('${post.id}')">Editar</button>
       </div>
     `).join('');
   }
 
-  function abrirEditor() { document.getElementById('editor-title').value = ''; document.getElementById('editor-subtitle').value = ''; document.getElementById('editor-body').value = ''; go('editor'); }
+  async function abrirEditor(postId = null) {
+    editingPostId = postId;
+    const titleInput = document.getElementById('editor-title');
+    const subInput = document.getElementById('editor-subtitle');
+    const bodyInput = document.getElementById('editor-body');
+    const label = document.getElementById('editor-title-label');
+
+    if (postId) {
+      label.textContent = "Editar Publicação";
+      document.getElementById('btn-publicar').textContent = 'Salvar Alterações';
+      // Busca os dados antigos
+      const { data } = await db.from('devotionals').select('*').eq('id', postId).single();
+      if (data) {
+        titleInput.value = data.title;
+        subInput.value = data.subtitle || '';
+        bodyInput.innerHTML = data.body; // Usa innerHTML pro rich text
+      }
+    } else {
+      label.textContent = "Novo Devocional";
+      document.getElementById('btn-publicar').textContent = 'Publicar Agora';
+      titleInput.value = '';
+      subInput.value = '';
+      bodyInput.innerHTML = '';
+    }
+    go('editor');
+  }
 
   async function salvarDevocional() {
     const title = document.getElementById('editor-title').value.trim();
     const subtitle = document.getElementById('editor-subtitle').value.trim();
-    const body = document.getElementById('editor-body').value.trim();
+    const body = document.getElementById('editor-body').innerHTML.trim();
     const btn = document.getElementById('btn-publicar');
+    
     if (!title || !body) return alert('Preencha título e texto.');
-    btn.disabled = true; btn.textContent = 'Publicando...';
+    
+    btn.disabled = true; btn.textContent = 'Salvando...';
     try {
-      const { error } = await db.from('devotionals').insert({ title, subtitle, body, status: 'published', published_at: new Date().toISOString() });
-      if (error) throw error;
-      alert('Publicado!'); await carregarFeed(); go('publisher');
-    } catch (error) { alert('Erro: ' + error.message); } finally { btn.disabled = false; btn.textContent = 'Publicar agora'; }
+      const payload = { title, subtitle, body, status: 'published' };
+      
+      if (editingPostId) {
+        // Atualizar
+        const { error } = await db.from('devotionals').update(payload).eq('id', editingPostId);
+        if (error) throw error;
+        alert('Publicação atualizada!');
+      } else {
+        // Criar Novo
+        payload.published_at = new Date().toISOString();
+        const { error } = await db.from('devotionals').insert(payload);
+        if (error) throw error;
+        alert('Publicado com sucesso!');
+      }
+      await carregarFeed(); 
+      go('publisher');
+    } catch (error) { alert('Erro: ' + error.message); } 
+    finally { btn.disabled = false; btn.textContent = editingPostId ? 'Salvar Alterações' : 'Publicar Agora'; }
   }
 
-  // ÁUDIO E POST
-  const audioEl = document.getElementById('devotional-audio');
-  function alternarAudio() { if (!audioEl.src) return; if (audioEl.paused) { audioEl.play(); document.getElementById('icon-play').style.display = 'none'; document.getElementById('icon-pause').style.display = 'block'; } else { audioEl.pause(); document.getElementById('icon-play').style.display = 'block'; document.getElementById('icon-pause').style.display = 'none'; } }
-  function pararAudio() { audioEl.pause(); audioEl.currentTime = 0; document.getElementById('icon-play').style.display = 'block'; document.getElementById('icon-pause').style.display = 'none'; document.getElementById('audio-progress').style.width = '0%'; }
-  function adiantarAudio(event) { if (!audioEl.duration) return; const rect = event.currentTarget.getBoundingClientRect(); audioEl.currentTime = ((event.clientX - rect.left) / rect.width) * audioEl.duration; }
-  audioEl.addEventListener('timeupdate', () => { if (!audioEl.duration) return; document.getElementById('audio-progress').style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`; document.getElementById('audio-time').textContent = `${Math.floor(audioEl.currentTime / 60)}:${Math.floor(audioEl.currentTime % 60).toString().padStart(2, '0')}`; });
-
+  // POST & COMENTÁRIOS
   async function abrirPost(postId) {
-    currentPost = postId; pararAudio();
+    currentPost = postId;
     const { data: post, error } = await db.from('devotionals').select('*').eq('id', postId).single();
     if (error) return;
     document.getElementById('post-header').innerHTML = `<div class="meta">Devocional · ${formatarData(post.published_at)}</div><h1>${escapeHTML(post.title)}</h1>${post.subtitle ? `<div class="subtitle">${escapeHTML(post.subtitle)}</div>` : ''}`;
-    const playerBox = document.getElementById('audio-player-box');
-    if (post.audio_url) { audioEl.src = post.audio_url; playerBox.style.display = 'flex'; } else { audioEl.removeAttribute('src'); playerBox.style.display = 'none'; }
-    document.getElementById('post-body').innerHTML = post.body.split('\n\n').filter(p => p.trim()).map(p => `<p>${escapeHTML(p)}</p>`).join('');
+    document.getElementById('post-body').innerHTML = post.body; // Renderiza HTML (Bold, Quotes, etc)
+    
     await carregarGruposDoUsuario();
     const composer = document.getElementById('comment-composer'), tabsContainer = document.getElementById('group-tabs');
     if (userGroups.length > 0) {
@@ -658,7 +681,6 @@
     go('post');
   }
 
-  // GRUPOS E DETALHES
   async function carregarGruposDoUsuario() {
     if (!currentUser) return;
     const { data } = await db.from('group_members').select(`group_id, role, groups (id, name, invite_code)`).eq('user_id', currentUser.id);
@@ -700,6 +722,7 @@
     } catch (e) { alert('Erro ao enviar.'); }
   }
 
+  // GRUPOS (CRIAR/DELETAR)
   function abrirModalGrupo(tipo) {
     fecharModaisGrupo();
     document.getElementById(tipo === 'criar' ? 'box-criar-grupo' : 'box-entrar-grupo').classList.add('visible');
@@ -746,7 +769,7 @@
       <div class="groups-section">
         <div class="section-label">Seus grupos</div>
         ${userGroups.map(g => `
-          <div class="group-card" onclick="abrirDetalhesGrupo('${escapeHTML(g.group_id)}', '${escapeHTML(g.name)}', '${escapeHTML(g.invite_code)}')">
+          <div class="group-card" onclick="abrirDetalhesGrupo('${escapeHTML(g.group_id)}', '${escapeHTML(g.name)}', '${escapeHTML(g.invite_code)}', '${g.role}')">
             <div class="g-avatar">${escapeHTML(g.name.charAt(0).toUpperCase())}</div>
             <div class="g-body">
               <div class="g-name">${escapeHTML(g.name)} ${g.role === 'admin' ? '<span class="g-badge">Admin</span>' : ''}</div>
@@ -759,20 +782,30 @@
     `;
   }
 
-  // NOVA FUNÇÃO DA TELA DE DETALHES DO GRUPO
-  async function abrirDetalhesGrupo(groupId, name, inviteCode) {
+  // DETALHES DO GRUPO E EXCLUSÃO
+  async function abrirDetalhesGrupo(groupId, name, inviteCode, role) {
+    currentGroupIdToDelete = groupId;
     document.getElementById('gd-title').textContent = name;
     document.getElementById('gd-avatar').textContent = name.charAt(0).toUpperCase();
     document.getElementById('gd-invite-code').textContent = inviteCode;
     
     const list = document.getElementById('gd-members-list');
     list.innerHTML = '<div class="loading">Carregando membros...</div>';
+    
+    // Lógica do botão de deletar
+    const dangerZone = document.getElementById('gd-danger-zone');
+    if (role === 'admin') {
+      dangerZone.style.display = 'flex';
+      document.getElementById('btn-excluir-grupo').onclick = () => excluirGrupo(groupId);
+    } else {
+      dangerZone.style.display = 'none';
+    }
+
     go('group-detail');
 
     const { data, error } = await db.from('group_members').select(`role, user_id, profiles (name)`).eq('group_id', groupId);
     
     if (error || !data) { list.innerHTML = '<div class="loading">Erro ao carregar.</div>'; return; }
-    
     document.getElementById('gd-subtitle').textContent = `${data.length} membros`;
     
     list.innerHTML = data.map(m => {
@@ -789,8 +822,30 @@
     }).join('');
   }
 
-  function copiarCodigo(elementId) {
-    const code = document.getElementById(elementId + '-invite-code').textContent;
+  async function excluirGrupo(groupId) {
+    if (!confirm("Tem certeza que deseja excluir este grupo? Todos os membros e comentários serão apagados permanentemente.")) return;
+    
+    const btn = document.getElementById('btn-excluir-grupo');
+    btn.disabled = true; btn.textContent = 'Excluindo...';
+    
+    try {
+      // Deleta Comentários, Membros e o Grupo
+      await db.from('comments').delete().eq('group_id', groupId);
+      await db.from('group_members').delete().eq('group_id', groupId);
+      const { error } = await db.from('groups').delete().eq('id', groupId);
+      
+      if (error) throw error;
+      
+      alert('Grupo excluído com sucesso.');
+      go('groups');
+    } catch (e) {
+      alert('Erro ao excluir: ' + e.message);
+      btn.disabled = false; btn.textContent = 'Excluir grupo permanentemente';
+    }
+  }
+
+  function copiarCodigo() {
+    const code = document.getElementById('gd-invite-code').textContent;
     navigator.clipboard.writeText(code).then(() => alert('Código copiado!'));
   }
 
